@@ -4,18 +4,22 @@ local OpenApiRuntime = require("@lpm/openapi-runtime@v0.1.0")
 local types = require("@self/types")
 
 export type Client = OpenApiRuntime.Client
-export type GoogleProtobufValue = types.GoogleProtobufValue
 export type ListLuauExecutionSessionTaskLogsResponse = types.ListLuauExecutionSessionTaskLogsResponse
+export type LogMessage = types.LogMessage
 export type LuauExecutionSessionTask = types.LuauExecutionSessionTask
 export type LuauExecutionSessionTaskBinaryInput = types.LuauExecutionSessionTaskBinaryInput
-export type LuauExecutionSessionTaskLog = types.LuauExecutionSessionTaskLog
-export type LuauExecutionSessionTaskLogLogMessage = types.LuauExecutionSessionTaskLogLogMessage
 export type LuauExecutionSessionTaskError = types.LuauExecutionSessionTaskError
+export type LuauExecutionSessionTaskErrorCode = types.LuauExecutionSessionTaskErrorCode
+export type LuauExecutionSessionTaskLog = types.LuauExecutionSessionTaskLog
+export type LuauExecutionSessionTaskLogMessageType = types.LuauExecutionSessionTaskLogMessageType
+export type LuauExecutionSessionTaskLogView = types.LuauExecutionSessionTaskLogView
 export type LuauExecutionSessionTaskOutput = types.LuauExecutionSessionTaskOutput
+export type LuauExecutionSessionTaskState = types.LuauExecutionSessionTaskState
+export type LuauExecutionSessionTaskView = types.LuauExecutionSessionTaskView
 
 export type CreateLuauExecutionSessionTaskBinaryInputParams = {
 	--- The universe ID.
-	universe_id: string,
+	universe_id: number,
 	body: types.LuauExecutionSessionTaskBinaryInput,
 }
 
@@ -47,9 +51,9 @@ end
 
 export type CreateLuauExecutionSessionTaskUsingUniversesParams = {
 	--- The universe ID.
-	universe_id: string,
+	universe_id: number,
 	--- The place ID.
-	place_id: string,
+	place_id: number,
 	body: types.LuauExecutionSessionTask,
 }
 
@@ -57,9 +61,7 @@ export type CreateLuauExecutionSessionTaskUsingUniversesParams = {
 ---
 --- Creates a task but does not wait for the task to complete.
 ---
---- To check whether a task has
---- completed, call the `GetLuauExecutionSessionTask` method and inspect the
---- `state` field of the returned resource.
+--- To check whether a task has completed, call the `GetLuauExecutionSessionTask` method and inspect the `state` field of the returned resource.
 ---
 --- https://create.roblox.com/docs/cloud/reference/features/luau-execution#Cloud_CreateLuauExecutionSessionTask__Using_Universes
 ---
@@ -86,11 +88,11 @@ end
 
 export type CreateLuauExecutionSessionTaskUsingUniversesPlacesParams = {
 	--- The universe ID.
-	universe_id: string,
+	universe_id: number,
 	--- The place ID.
-	place_id: string,
+	place_id: number,
 	--- The version ID.
-	version_id: string,
+	version_id: number,
 	body: types.LuauExecutionSessionTask,
 }
 
@@ -98,9 +100,7 @@ export type CreateLuauExecutionSessionTaskUsingUniversesPlacesParams = {
 ---
 --- Creates a task but does not wait for the task to complete.
 ---
---- To check whether a task has
---- completed, call the `GetLuauExecutionSessionTask` method and inspect the
---- `state` field of the returned resource.
+--- To check whether a task has completed, call the `GetLuauExecutionSessionTask` method and inspect the `state` field of the returned resource.
 ---
 --- https://create.roblox.com/docs/cloud/reference/features/luau-execution#Cloud_CreateLuauExecutionSessionTask__Using_Universes_Places
 ---
@@ -128,11 +128,11 @@ end
 
 export type GetLuauExecutionSessionTaskParams = {
 	--- The universe ID.
-	universe_id: string,
+	universe_id: number,
 	--- The place ID.
-	place_id: string,
+	place_id: number,
 	--- The version ID.
-	version_id: string,
+	version_id: number,
 	--- The luau-execution-session ID.
 	luau_execution_session_id: string,
 	--- The task ID.
@@ -143,14 +143,10 @@ export type GetLuauExecutionSessionTaskParams = {
 	---
 	--- Defaults to BASIC.
 	---
-	--- Possible values:
+	--- BASIC
 	---
-	---   | Value | Description |
-	---   | --- | --- |
-	---   | VIEW_UNSPECIFIED | The luau execution session task view is not specified; the default will be used. |
-	---   | BASIC | Excludes the `script` field. |
-	---   | FULL | Includes all fields. |
-	view: ("VIEW_UNSPECIFIED" | "BASIC" | "FULL")?,
+	--- FULL
+	view: types.LuauExecutionSessionTaskView?,
 }
 
 --- Get Luau Execution Session Task
@@ -183,39 +179,31 @@ end
 
 export type ListLuauExecutionSessionTaskLogsParams = {
 	--- The universe ID.
-	universe_id: string,
+	universe_id: number,
 	--- The place ID.
-	place_id: string,
+	place_id: number,
 	--- The version ID.
-	version_id: string,
+	version_id: number,
 	--- The luau-execution-session ID.
 	luau_execution_session_id: string,
 	--- The task ID.
 	task_id: string,
-	--- The maximum number of luau execution session task logs to return. The
-	--- service might return fewer than this value. If unspecified, at most 10000
-	--- luau execution session task logs are returned. The maximum value is 10000
-	--- and higher values are set to 10000.
-	maxPageSize: number?,
-	--- A page token, received from a previous call, to retrieve a subsequent page.
-	---
-	--- When paginating, all other parameters provided to the subsequent call must
-	--- match the call that provided the page token.
-	pageToken: string?,
 	--- The view in which to retrieve the luau execution session task log.
 	---
 	--- Supports FLAT and STRUCTURED.
 	---
 	--- Defaults to FLAT.
 	---
-	--- Possible values:
+	--- FLAT
 	---
-	---   | Value | Description |
-	---   | --- | --- |
-	---   | VIEW_UNSPECIFIED | The luau execution session task log view is not specified; the default will be used. |
-	---   | FLAT | If this view is selected, the `messages` field will be populated (and the `structuredMessages` field will not). Each entry of the `messages` array contains only the log message, without additional medata. This is the default. |
-	---   | STRUCTURED | If this view is selected, the `structuredMessages` field will be populated (and the `messages` field will not). Each entry of the `structuredMessages` array contains the log message plus additional metadata (see `LogMessage` for details). |
-	view: ("VIEW_UNSPECIFIED" | "FLAT" | "STRUCTURED")?,
+	--- STRUCTURED
+	view: types.LuauExecutionSessionTaskLogView?,
+	--- The maximum number of luau execution session task logs to return. The service might return fewer than this value. If unspecified, at most 10000 luau execution session task logs are returned. The maximum value is 10000 and higher values are set to 10000.
+	maxPageSize: number?,
+	--- A page token, received from a previous call, to retrieve a subsequent page.
+	---
+	--- When paginating, all other parameters provided to the subsequent call must match the call that provided the page token.
+	pageToken: string?,
 }
 
 --- List Luau Execution Session Task Logs
@@ -240,9 +228,9 @@ local function listLuauExecutionSessionTaskLogs(
 			task_id = args.task_id,
 		},
 		query = {
+			view = args.view,
 			maxPageSize = args.maxPageSize,
 			pageToken = args.pageToken,
-			view = args.view,
 		},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
 	}) :: types.ListLuauExecutionSessionTaskLogsResponse

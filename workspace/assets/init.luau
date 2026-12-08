@@ -10,11 +10,10 @@ export type AssetGrantRequest = types.AssetGrantRequest
 export type AssetPermissionsErrorCode = types.AssetPermissionsErrorCode
 export type AssetPrivacy = types.AssetPrivacy
 export type AssetQuota = types.AssetQuota
-export type AssetType = types.AssetType
 export type AssetVersion = types.AssetVersion
 export type AssetsUploadApiAsset = types.AssetsUploadApiAsset
+export type AssetsUploadApiAssetType = types.AssetsUploadApiAssetType
 export type AssetsUploadApiCreator = types.AssetsUploadApiCreator
-export type AssetsUploadApiOperation = types.AssetsUploadApiOperation
 export type AssetsUploadApiStatus = types.AssetsUploadApiStatus
 export type Audio = types.Audio
 export type BatchGrantPermissionsRequest = types.BatchGrantPermissionsRequest
@@ -46,6 +45,7 @@ export type MultipartUploadStartRequest = types.MultipartUploadStartRequest
 export type MultipartUploadStartResponse = types.MultipartUploadStartResponse
 export type Music = types.Music
 export type MusicChartType = types.MusicChartType
+export type Operation = types.Operation
 export type Period = types.Period
 export type Plugin = types.Plugin
 export type PreSignedUploadUrl = types.PreSignedUploadUrl
@@ -524,6 +524,10 @@ export type CreateAssetParams = {
 
 --- Creates an asset with provided content and metadata.
 ---
+--- Set `creationContext.creator` to the user or group that will own the asset: the caller, or a group the caller can upload for.
+---
+--- To use an image in a texture property such as `Decal.Texture`, set `assetType` to `Image`. A `Decal` upload returns a decal ID, which doesn't load when a script sets it on a texture property.
+---
 --- You can't add `SocialLink` objects when you create an asset. Instead, use [Update Asset](#Assets_UpdateAsset).
 ---
 --- Provide the `Asset`, binary asset file path, and [content type](/cloud/guides/usage-assets.md#supported-asset-types-and-limits) in the form data.
@@ -531,7 +535,7 @@ export type CreateAssetParams = {
 --- https://create.roblox.com/docs/cloud/reference/features/assets#Assets_CreateAsset
 ---
 --- POST /assets/v1/assets
-local function createAsset(client: OpenApiRuntime.Client, params: CreateAssetParams?): types.AssetsUploadApiOperation
+local function createAsset(client: OpenApiRuntime.Client, params: CreateAssetParams?): types.Operation
 	local args: CreateAssetParams = params or {}
 	return OpenApiRuntime.send(client, {
 		method = "POST",
@@ -559,7 +563,7 @@ local function createAsset(client: OpenApiRuntime.Client, params: CreateAssetPar
 				},
 			},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
-	}) :: types.AssetsUploadApiOperation
+	}) :: types.Operation
 end
 
 export type GetAssetParams = {
@@ -616,7 +620,7 @@ export type UpdateAssetParams = {
 --- https://create.roblox.com/docs/cloud/reference/features/assets#Assets_UpdateAsset
 ---
 --- PATCH /assets/v1/assets/{assetId}
-local function updateAsset(client: OpenApiRuntime.Client, args: UpdateAssetParams): types.AssetsUploadApiOperation
+local function updateAsset(client: OpenApiRuntime.Client, args: UpdateAssetParams): types.Operation
 	return OpenApiRuntime.send(client, {
 		method = "PATCH",
 		path = "/assets/v1/assets/{assetId}",
@@ -649,7 +653,7 @@ local function updateAsset(client: OpenApiRuntime.Client, args: UpdateAssetParam
 				},
 			},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
-	}) :: types.AssetsUploadApiOperation
+	}) :: types.Operation
 end
 
 export type ListAssetVersionsParams = {
@@ -665,6 +669,8 @@ export type ListAssetVersionsParams = {
 --- List Asset Versions of an Asset
 ---
 --- List all versions of a specific asset, with optional pagination.
+---
+--- A place ID is also its asset ID, so this lists a place's saved versions. Versions with `published` set to `true` were published.
 ---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#Assets_ListAssetVersions
 ---
@@ -858,7 +864,7 @@ export type GetOperationParams = {
 --- https://create.roblox.com/docs/cloud/reference/features/assets#Assets_GetOperation
 ---
 --- GET /assets/v1/operations/{operationId}
-local function getOperation(client: OpenApiRuntime.Client, args: GetOperationParams): types.AssetsUploadApiOperation
+local function getOperation(client: OpenApiRuntime.Client, args: GetOperationParams): types.Operation
 	return OpenApiRuntime.send(client, {
 		method = "GET",
 		path = "/assets/v1/operations/{operationId}",
@@ -866,7 +872,7 @@ local function getOperation(client: OpenApiRuntime.Client, args: GetOperationPar
 			operationId = args.operationId,
 		},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
-	}) :: types.AssetsUploadApiOperation
+	}) :: types.Operation
 end
 
 export type MultipartUploadAbortParams = {
@@ -929,7 +935,7 @@ export type MultipartUploadCompleteParams = {
 local function multipartUploadComplete(
 	client: OpenApiRuntime.Client,
 	args: MultipartUploadCompleteParams
-): types.AssetsUploadApiOperation
+): types.Operation
 	return OpenApiRuntime.send(client, {
 		method = "POST",
 		path = "/assets/v1/operations/{operationId}:multipartUploadComplete",
@@ -937,7 +943,7 @@ local function multipartUploadComplete(
 			operationId = args.operationId,
 		},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
-	}) :: types.AssetsUploadApiOperation
+	}) :: types.Operation
 end
 
 export type GenerateSpeechAssetParams = {
@@ -949,9 +955,6 @@ export type GenerateSpeechAssetParams = {
 --- Generate Speech Asset
 ---
 --- Generates an English speech audio asset from the specified text.
----
---- This endpoint requires the `asset:read` and `asset:write` scopes in
---- addition to the `universe:write` scope.
 ---
 --- The response returns an `Operation` object that must be prefixed with
 --- `/assets/v1`. For example, the URL to discover the result of the operation
@@ -1296,6 +1299,8 @@ export type GetV1AssetParams = {
 	accessContext: string?,
 }
 
+--- Retrieves an asset by ID, alias, or hash and redirects to its download location.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_get_v1_asset
 ---
 --- GET /v1/asset
@@ -1436,7 +1441,7 @@ local function getV1AssetToSubcategory(client: OpenApiRuntime.Client): {
 end
 
 export type GetV1AssetTypesAgentsParams = {
-	--- ['Image' = 1, 'TShirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'HTML' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YouTubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TShirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96]
+	--- ['Image' = 1, 'TShirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'HTML' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YouTubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TShirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96, 'AvatarSpawnEffect' = 97, 'Voice' = 98]
 	assetType: number,
 	--- The asset type target of the specified action.
 	ActionType: number,
@@ -1684,6 +1689,8 @@ export type PostV1AssetsBatchParams = {
 	body: { types.RobloxWebAssetsBatchAssetRequestItem },
 }
 
+--- Retrieves a single download location for each asset in a batch.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_post_v1_assets_batch
 ---
 --- POST /v1/assets/batch
@@ -4078,15 +4085,20 @@ local function getV1UsersBundles(
 end
 
 export type GetV1UsersBundles2Params = {
+	--- The ID of the user whose bundles to list.
 	userId: number,
 	--- ['BodyParts' = 1, 'AvatarAnimations' = 2, 'Shoes' = 3, 'DynamicHead' = 4]
 	bundleType: number,
+	--- The cursor for the page to fetch, from the previous response. Leave empty for the first page.
 	cursor: string,
+	--- The maximum number of bundles to return.
 	limit: number?,
 	--- ['Asc' = 1, 'Desc' = 2]
 	sortOrder: number?,
 }
 
+--- Lists the bundles of a given bundle type owned by a given user.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#catalog_get_v1_users__userId__bundles__bundleType_
 ---
 --- GET /v1/users/{userId}/bundles/{bundleType}
@@ -4193,6 +4205,8 @@ export type GetV2AliasParams = {
 	accessContext: string?,
 }
 
+--- Retrieves the download locations for an asset by its alias (universe ID and asset name).
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_get_v2_alias__universeId___assetName_
 ---
 --- GET /v2/alias/{universeId}/{assetName}
@@ -4253,6 +4267,8 @@ export type GetV2AssetParams = {
 	accessContext: string?,
 }
 
+--- Retrieves the download locations for an asset by ID, alias, or hash.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_get_v2_asset
 ---
 --- GET /v2/asset
@@ -4294,6 +4310,7 @@ local function getV2Asset(client: OpenApiRuntime.Client, args: GetV2AssetParams)
 end
 
 export type GetV2AssetIdParams = {
+	--- The ID of the asset to retrieve.
 	assetId: number,
 	["Accept-Encoding"]: string,
 	["Roblox-Place-Id"]: number,
@@ -4312,6 +4329,8 @@ export type GetV2AssetIdParams = {
 	accessContext: string?,
 }
 
+--- Retrieves the download locations for an asset by its ID.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_get_v2_assetId__assetId_
 ---
 --- GET /v2/assetId/{assetId}
@@ -4346,7 +4365,9 @@ local function getV2AssetId(client: OpenApiRuntime.Client, args: GetV2AssetIdPar
 end
 
 export type GetV2AssetIdVersionParams = {
+	--- The ID of the asset to retrieve.
 	assetId: number,
+	--- The version of the asset to retrieve.
 	versionNumber: number,
 	["Accept-Encoding"]: string,
 	["Roblox-Place-Id"]: number,
@@ -4365,6 +4386,8 @@ export type GetV2AssetIdVersionParams = {
 	accessContext: string?,
 }
 
+--- Retrieves the download locations for an asset by its ID and version number.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_get_v2_assetId__assetId__version__versionNumber_
 ---
 --- GET /v2/assetId/{assetId}/version/{versionNumber}
@@ -4405,6 +4428,8 @@ export type PostV2AssetsBatchParams = {
 	body: { types.RobloxWebAssetsBatchAssetRequestItem },
 }
 
+--- Retrieves every available download location for each asset in a batch.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_post_v2_assets_batch
 ---
 --- POST /v2/assets/batch
@@ -4797,6 +4822,8 @@ export type PostV3AssetsBatchParams = {
 	body: types.Roblox2AssetdeliveryV3V3BatchRequest,
 }
 
+--- Retrieves a download location, asset ID, and version number for each asset in a batch.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_post_v3_assets_batch
 ---
 --- POST /v3/assets/batch
@@ -4821,6 +4848,8 @@ export type PostV3AssetsPrewarmParams = {
 	body: types.Roblox2AssetdeliveryV3V3PrewarmRequest,
 }
 
+--- Streams the download locations for a place's preload asset bundle as server-sent events.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_post_v3_assets_prewarm
 ---
 --- POST /v3/assets/prewarm

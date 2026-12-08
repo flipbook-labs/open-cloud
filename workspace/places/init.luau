@@ -5,20 +5,21 @@ local types = require("@self/types")
 
 export type Client = OpenApiRuntime.Client
 export type CreatePlaceVersionOperationResponse = types.CreatePlaceVersionOperationResponse
+export type DmaasOperation = types.DmaasOperation
 export type GameServerPlayerResponse = types.GameServerPlayerResponse
 export type GameServerResponsePageResponse = types.GameServerResponsePageResponse
 export type GetPlaceContributorsResponse = types.GetPlaceContributorsResponse
 export type GetPlaceVersionHistoryResponse = types.GetPlaceVersionHistoryResponse
 export type GoogleProtobufAny = types.GoogleProtobufAny
 export type Instance = types.Instance
-export type OCV2OperationsOperation = types.OCV2OperationsOperation
-export type Operation = types.Operation
 export type PingSignalLevel = types.PingSignalLevel
 export type Place = types.Place
 export type PlaceVersion = types.PlaceVersion
 export type PublicServerBrowserServiceGameServerResponse = types.PublicServerBrowserServiceGameServerResponse
 export type PublicServerBrowserServiceServerType = types.PublicServerBrowserServiceServerType
 export type PublicServerBrowserServiceSortOrder = types.PublicServerBrowserServiceSortOrder
+export type PublicServerBrowserServiceVerifiedBadgeUserResponse =
+	types.PublicServerBrowserServiceVerifiedBadgeUserResponse
 export type PublishStatus = types.PublishStatus
 export type RobloxApiDevelopModelsIPlaceModel = types.RobloxApiDevelopModelsIPlaceModel
 export type RobloxApiDevelopModelsPlaceConfigurationModel = types.RobloxApiDevelopModelsPlaceConfigurationModel
@@ -33,12 +34,12 @@ export type RobloxWebWebAPIModelsApiArrayResponseRobloxWebResponsesUsersSkinnyUs
 	types.RobloxWebWebAPIModelsApiArrayResponseRobloxWebResponsesUsersSkinnyUserResponse
 export type RobloxWebWebAPIModelsApiPageResponseRobloxApiDevelopModelsIPlaceModel =
 	types.RobloxWebWebAPIModelsApiPageResponseRobloxApiDevelopModelsIPlaceModel
+export type RunContextType = types.RunContextType
 export type SaveType = types.SaveType
 export type ServerListSortOption = types.ServerListSortOption
 export type Status = types.Status
 export type UpdatePlaceVersionNotesRequest = types.UpdatePlaceVersionNotesRequest
 export type UpdatePlaceVersionNotesResponse = types.UpdatePlaceVersionNotesResponse
-export type VerifiedBadgeUserResponse = types.VerifiedBadgeUserResponse
 export type RobloxEngineFolder = types.RobloxEngineFolder
 export type RobloxEngineInstance = types.RobloxEngineInstance
 export type RobloxEngineInstanceDetails = types.RobloxEngineInstanceDetails
@@ -131,11 +132,10 @@ export type GetInstanceParams = {
 --- exceeded, the returned `Operation` will be completed with an error result
 --- that has an error code of `422`.
 ---
----
 --- https://create.roblox.com/docs/cloud/reference/features/places#Cloud_GetInstance
 ---
 --- GET /cloud/v2/universes/{universe_id}/places/{place_id}/instances/{instance_id}
-local function getInstance(client: OpenApiRuntime.Client, args: GetInstanceParams): types.Operation
+local function getInstance(client: OpenApiRuntime.Client, args: GetInstanceParams): types.DmaasOperation
 	return OpenApiRuntime.send(client, {
 		method = "GET",
 		path = "/cloud/v2/universes/{universe_id}/places/{place_id}/instances/{instance_id}",
@@ -145,7 +145,7 @@ local function getInstance(client: OpenApiRuntime.Client, args: GetInstanceParam
 			instance_id = args.instance_id,
 		},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
-	}) :: types.Operation
+	}) :: types.DmaasOperation
 end
 
 export type UpdateInstanceParams = {
@@ -157,6 +157,11 @@ export type UpdateInstanceParams = {
 	instance_id: string,
 	--- The list of fields to update.
 	updateMask: string?,
+	--- The instance to update.
+	---
+	--- The instance's `path` field is used to identify the instance to update.
+	---
+	--- Format: `universes/{universe_id}/places/{place_id}/instances/{instance_id}`
 	body: types.Instance,
 }
 
@@ -170,7 +175,7 @@ export type UpdateInstanceParams = {
 --- https://create.roblox.com/docs/cloud/reference/features/places#Cloud_UpdateInstance
 ---
 --- PATCH /cloud/v2/universes/{universe_id}/places/{place_id}/instances/{instance_id}
-local function updateInstance(client: OpenApiRuntime.Client, args: UpdateInstanceParams): types.Operation
+local function updateInstance(client: OpenApiRuntime.Client, args: UpdateInstanceParams): types.DmaasOperation
 	return OpenApiRuntime.send(client, {
 		method = "PATCH",
 		path = "/cloud/v2/universes/{universe_id}/places/{place_id}/instances/{instance_id}",
@@ -188,7 +193,7 @@ local function updateInstance(client: OpenApiRuntime.Client, args: UpdateInstanc
 			value = args.body,
 		},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
-	}) :: types.Operation
+	}) :: types.DmaasOperation
 end
 
 export type GetUpdateInstanceOperationParams = {
@@ -212,7 +217,7 @@ export type GetUpdateInstanceOperationParams = {
 local function getUpdateInstanceOperation(
 	client: OpenApiRuntime.Client,
 	args: GetUpdateInstanceOperationParams
-): types.OCV2OperationsOperation
+): types.DmaasOperation
 	return OpenApiRuntime.send(client, {
 		method = "GET",
 		path = "/cloud/v2/universes/{universe_id}/places/{place_id}/instances/{instance_id}/operations/{operation_id}",
@@ -223,7 +228,7 @@ local function getUpdateInstanceOperation(
 			operation_id = args.operation_id,
 		},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
-	}) :: types.OCV2OperationsOperation
+	}) :: types.DmaasOperation
 end
 
 export type ListInstanceChildrenParams = {
@@ -255,12 +260,13 @@ export type ListInstanceChildrenParams = {
 --- exceeded, the returned `Operation` will be completed with an error result
 --- that has an error code of `422`.
 ---
----
----
 --- https://create.roblox.com/docs/cloud/reference/features/places#Cloud_ListInstanceChildren
 ---
 --- GET /cloud/v2/universes/{universe_id}/places/{place_id}/instances/{instance_id}:listChildren
-local function listInstanceChildren(client: OpenApiRuntime.Client, args: ListInstanceChildrenParams): types.Operation
+local function listInstanceChildren(
+	client: OpenApiRuntime.Client,
+	args: ListInstanceChildrenParams
+): types.DmaasOperation
 	return OpenApiRuntime.send(client, {
 		method = "GET",
 		path = "/cloud/v2/universes/{universe_id}/places/{place_id}/instances/{instance_id}:listChildren",
@@ -274,7 +280,7 @@ local function listInstanceChildren(client: OpenApiRuntime.Client, args: ListIns
 			pageToken = args.pageToken,
 		},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
-	}) :: types.Operation
+	}) :: types.DmaasOperation
 end
 
 export type GetLegacyDevelopV1PlacesTeamcreateActiveSessionMembersParams = {

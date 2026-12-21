@@ -4,18 +4,33 @@ local OpenApiRuntime = require("@lpm/openapi-runtime@v0.1.0")
 local types = require("@self/types")
 
 export type Client = OpenApiRuntime.Client
-export type GoogleProtobufValue = types.GoogleProtobufValue
+export type CreateGameServerRequest = types.CreateGameServerRequest
+export type CreateGameServerTaskRequest = types.CreateGameServerTaskRequest
+export type DeleteGameServerResponse = types.DeleteGameServerResponse
+export type DmaasListGameServersResponse = types.DmaasListGameServersResponse
+export type GameServerResponse = types.GameServerResponse
+export type GameServerTaskError = types.GameServerTaskError
+export type GameServerTaskLogsResponse = types.GameServerTaskLogsResponse
+export type GameServerTaskOutput = types.GameServerTaskOutput
+export type GameServerTaskResponse = types.GameServerTaskResponse
+export type ListGameServerTasksResponse = types.ListGameServerTasksResponse
 export type ListLuauExecutionSessionTaskLogsResponse = types.ListLuauExecutionSessionTaskLogsResponse
+export type LogMessage = types.LogMessage
 export type LuauExecutionSessionTask = types.LuauExecutionSessionTask
 export type LuauExecutionSessionTaskBinaryInput = types.LuauExecutionSessionTaskBinaryInput
-export type LuauExecutionSessionTaskLog = types.LuauExecutionSessionTaskLog
-export type LuauExecutionSessionTaskLogLogMessage = types.LuauExecutionSessionTaskLogLogMessage
 export type LuauExecutionSessionTaskError = types.LuauExecutionSessionTaskError
+export type LuauExecutionSessionTaskErrorCode = types.LuauExecutionSessionTaskErrorCode
+export type LuauExecutionSessionTaskLog = types.LuauExecutionSessionTaskLog
+export type LuauExecutionSessionTaskLogMessageType = types.LuauExecutionSessionTaskLogMessageType
+export type LuauExecutionSessionTaskLogView = types.LuauExecutionSessionTaskLogView
 export type LuauExecutionSessionTaskOutput = types.LuauExecutionSessionTaskOutput
+export type LuauExecutionSessionTaskState = types.LuauExecutionSessionTaskState
+export type LuauExecutionSessionTaskView = types.LuauExecutionSessionTaskView
+export type TaskLogEntry = types.TaskLogEntry
 
 export type CreateLuauExecutionSessionTaskBinaryInputParams = {
 	--- The universe ID.
-	universe_id: string,
+	universe_id: number,
 	body: types.LuauExecutionSessionTaskBinaryInput,
 }
 
@@ -47,9 +62,9 @@ end
 
 export type CreateLuauExecutionSessionTaskUsingUniversesParams = {
 	--- The universe ID.
-	universe_id: string,
+	universe_id: number,
 	--- The place ID.
-	place_id: string,
+	place_id: number,
 	body: types.LuauExecutionSessionTask,
 }
 
@@ -57,9 +72,7 @@ export type CreateLuauExecutionSessionTaskUsingUniversesParams = {
 ---
 --- Creates a task but does not wait for the task to complete.
 ---
---- To check whether a task has
---- completed, call the `GetLuauExecutionSessionTask` method and inspect the
---- `state` field of the returned resource.
+--- To check whether a task has completed, call the `GetLuauExecutionSessionTask` method and inspect the `state` field of the returned resource.
 ---
 --- https://create.roblox.com/docs/cloud/reference/features/luau-execution#Cloud_CreateLuauExecutionSessionTask__Using_Universes
 ---
@@ -86,11 +99,11 @@ end
 
 export type CreateLuauExecutionSessionTaskUsingUniversesPlacesParams = {
 	--- The universe ID.
-	universe_id: string,
+	universe_id: number,
 	--- The place ID.
-	place_id: string,
+	place_id: number,
 	--- The version ID.
-	version_id: string,
+	version_id: number,
 	body: types.LuauExecutionSessionTask,
 }
 
@@ -98,9 +111,7 @@ export type CreateLuauExecutionSessionTaskUsingUniversesPlacesParams = {
 ---
 --- Creates a task but does not wait for the task to complete.
 ---
---- To check whether a task has
---- completed, call the `GetLuauExecutionSessionTask` method and inspect the
---- `state` field of the returned resource.
+--- To check whether a task has completed, call the `GetLuauExecutionSessionTask` method and inspect the `state` field of the returned resource.
 ---
 --- https://create.roblox.com/docs/cloud/reference/features/luau-execution#Cloud_CreateLuauExecutionSessionTask__Using_Universes_Places
 ---
@@ -128,11 +139,11 @@ end
 
 export type GetLuauExecutionSessionTaskParams = {
 	--- The universe ID.
-	universe_id: string,
+	universe_id: number,
 	--- The place ID.
-	place_id: string,
+	place_id: number,
 	--- The version ID.
-	version_id: string,
+	version_id: number,
 	--- The luau-execution-session ID.
 	luau_execution_session_id: string,
 	--- The task ID.
@@ -143,14 +154,10 @@ export type GetLuauExecutionSessionTaskParams = {
 	---
 	--- Defaults to BASIC.
 	---
-	--- Possible values:
+	--- BASIC
 	---
-	---   | Value | Description |
-	---   | --- | --- |
-	---   | VIEW_UNSPECIFIED | The luau execution session task view is not specified; the default will be used. |
-	---   | BASIC | Excludes the `script` field. |
-	---   | FULL | Includes all fields. |
-	view: ("VIEW_UNSPECIFIED" | "BASIC" | "FULL")?,
+	--- FULL
+	view: types.LuauExecutionSessionTaskView?,
 }
 
 --- Get Luau Execution Session Task
@@ -183,39 +190,31 @@ end
 
 export type ListLuauExecutionSessionTaskLogsParams = {
 	--- The universe ID.
-	universe_id: string,
+	universe_id: number,
 	--- The place ID.
-	place_id: string,
+	place_id: number,
 	--- The version ID.
-	version_id: string,
+	version_id: number,
 	--- The luau-execution-session ID.
 	luau_execution_session_id: string,
 	--- The task ID.
 	task_id: string,
-	--- The maximum number of luau execution session task logs to return. The
-	--- service might return fewer than this value. If unspecified, at most 10000
-	--- luau execution session task logs are returned. The maximum value is 10000
-	--- and higher values are set to 10000.
-	maxPageSize: number?,
-	--- A page token, received from a previous call, to retrieve a subsequent page.
-	---
-	--- When paginating, all other parameters provided to the subsequent call must
-	--- match the call that provided the page token.
-	pageToken: string?,
 	--- The view in which to retrieve the luau execution session task log.
 	---
 	--- Supports FLAT and STRUCTURED.
 	---
 	--- Defaults to FLAT.
 	---
-	--- Possible values:
+	--- FLAT
 	---
-	---   | Value | Description |
-	---   | --- | --- |
-	---   | VIEW_UNSPECIFIED | The luau execution session task log view is not specified; the default will be used. |
-	---   | FLAT | If this view is selected, the `messages` field will be populated (and the `structuredMessages` field will not). Each entry of the `messages` array contains only the log message, without additional medata. This is the default. |
-	---   | STRUCTURED | If this view is selected, the `structuredMessages` field will be populated (and the `messages` field will not). Each entry of the `structuredMessages` array contains the log message plus additional metadata (see `LogMessage` for details). |
-	view: ("VIEW_UNSPECIFIED" | "FLAT" | "STRUCTURED")?,
+	--- STRUCTURED
+	view: types.LuauExecutionSessionTaskLogView?,
+	--- The maximum number of luau execution session task logs to return. The service might return fewer than this value. If unspecified, at most 10000 luau execution session task logs are returned. The maximum value is 10000 and higher values are set to 10000.
+	maxPageSize: number?,
+	--- A page token, received from a previous call, to retrieve a subsequent page.
+	---
+	--- When paginating, all other parameters provided to the subsequent call must match the call that provided the page token.
+	pageToken: string?,
 }
 
 --- List Luau Execution Session Task Logs
@@ -240,12 +239,437 @@ local function listLuauExecutionSessionTaskLogs(
 			task_id = args.task_id,
 		},
 		query = {
+			view = args.view,
 			maxPageSize = args.maxPageSize,
 			pageToken = args.pageToken,
-			view = args.view,
 		},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
 	}) :: types.ListLuauExecutionSessionTaskLogsResponse
+end
+
+export type GetGameRuntimeV1UniversesPlacesGameServersParams = {
+	universeId: number,
+	placeId: number,
+	placeVersion: number,
+	pageToken: string?,
+	maxPageSize: number?,
+}
+
+--- List active GameServers for a place, optionally scoped to a specific place version. Paginated:
+--- pass the previous response's `nextPageToken` back as `pageToken` until it is absent.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/luau-execution#Dmaas.GameServer_ListServers
+---
+--- GET /game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers
+local function getGameRuntimeV1UniversesPlacesGameServers(
+	client: OpenApiRuntime.Client,
+	args: GetGameRuntimeV1UniversesPlacesGameServersParams
+): types.DmaasListGameServersResponse
+	return OpenApiRuntime.send(client, {
+		method = "GET",
+		path = "/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers",
+		pathParams = {
+			universeId = args.universeId,
+			placeId = args.placeId,
+			placeVersion = args.placeVersion,
+		},
+		query = {
+			pageToken = args.pageToken,
+			maxPageSize = args.maxPageSize,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.DmaasListGameServersResponse
+end
+
+export type PostGameRuntimeV1UniversesPlacesGameServersParams = {
+	universeId: number,
+	placeId: number,
+	placeVersion: number,
+	body: types.CreateGameServerRequest?,
+}
+
+--- Create a new GameServer (provisions a game server instance).
+---
+---
+--- For `TEAM_CREATE`, no place version can be given and the create response reports
+--- `placeVersion` 0. Later gets and lists report the version server management currently reports
+--- for the server, which has been observed to stay at the version it opened with after Studio saves newer
+--- versions. The `versions/{n}` segment of the returned `path` follows it, so it differs from the
+--- create response's `versions/0`.
+--- Tasks submitted with an API key to a `TEAM_CREATE` server use the scopes on that key to
+--- authorize their calls to Roblox cloud services; see the task create endpoint for how scope forwarding
+--- works.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/luau-execution#Dmaas.GameServer_CreateServer
+---
+--- POST /game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers
+local function postGameRuntimeV1UniversesPlacesGameServers(
+	client: OpenApiRuntime.Client,
+	args: PostGameRuntimeV1UniversesPlacesGameServersParams
+): types.GameServerResponse
+	return OpenApiRuntime.send(client, {
+		method = "POST",
+		path = "/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers",
+		pathParams = {
+			universeId = args.universeId,
+			placeId = args.placeId,
+			placeVersion = args.placeVersion,
+		},
+		body = if args.body == nil
+			then nil
+			else {
+				kind = "json",
+				contentType = "application/json",
+				value = args.body,
+			},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.GameServerResponse
+end
+
+export type GetGameRuntimeV1UniversesPlacesGameServers2Params = {
+	universeId: number,
+	placeId: number,
+	placeVersion: number,
+	jobId: string,
+}
+
+--- Get a GameServer by ID.
+---
+---
+--- For a few seconds after create, this can return 404 while the server registers;
+--- retry with backoff for up to a minute.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/luau-execution#Dmaas.GameServer_GetServer
+---
+--- GET /game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}
+local function getGameRuntimeV1UniversesPlacesGameServers2(
+	client: OpenApiRuntime.Client,
+	args: GetGameRuntimeV1UniversesPlacesGameServers2Params
+): types.GameServerResponse
+	return OpenApiRuntime.send(client, {
+		method = "GET",
+		path = "/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}",
+		pathParams = {
+			universeId = args.universeId,
+			placeId = args.placeId,
+			placeVersion = args.placeVersion,
+			jobId = args.jobId,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.GameServerResponse
+end
+
+export type DeleteGameRuntimeV1UniversesPlacesGameServersParams = {
+	universeId: number,
+	placeId: number,
+	placeVersion: number,
+	jobId: string,
+}
+
+--- Stop a GameServer.
+---
+---
+--- For a few seconds after create, this can return 404 while the server registers;
+--- retry with backoff for up to a minute.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/luau-execution#Dmaas.GameServer_DeleteServer
+---
+--- DELETE /game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}
+local function deleteGameRuntimeV1UniversesPlacesGameServers(
+	client: OpenApiRuntime.Client,
+	args: DeleteGameRuntimeV1UniversesPlacesGameServersParams
+): types.DeleteGameServerResponse
+	return OpenApiRuntime.send(client, {
+		method = "DELETE",
+		path = "/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}",
+		pathParams = {
+			universeId = args.universeId,
+			placeId = args.placeId,
+			placeVersion = args.placeVersion,
+			jobId = args.jobId,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.DeleteGameServerResponse
+end
+
+export type ListTasksParams = {
+	universeId: number,
+	placeId: number,
+	jobId: string,
+	filter: string?,
+	pageToken: string?,
+	maxPageSize: number?,
+}
+
+--- List a GameServer's tasks, optionally filtered by status (`?filter=status=="QUEUED"`,
+--- the same `==` grammar as list-clients; `?filter=status=QUEUED` is also accepted). Paginated: pass the previous response's `nextPageToken` back
+--- as `pageToken` until it is absent. Returns task metadata only (no script or output).
+---
+--- https://create.roblox.com/docs/cloud/reference/features/luau-execution#GameServerTask_ListTasks
+---
+--- GET /game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/tasks
+local function listTasks(client: OpenApiRuntime.Client, args: ListTasksParams): types.ListGameServerTasksResponse
+	return OpenApiRuntime.send(client, {
+		method = "GET",
+		path = "/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/tasks",
+		pathParams = {
+			universeId = args.universeId,
+			placeId = args.placeId,
+			jobId = args.jobId,
+		},
+		query = {
+			filter = args.filter,
+			pageToken = args.pageToken,
+			maxPageSize = args.maxPageSize,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.ListGameServerTasksResponse
+end
+
+export type CreateTaskParams = {
+	universeId: number,
+	placeId: number,
+	jobId: string,
+	body: types.CreateGameServerTaskRequest?,
+}
+
+--- Submit a script task to a GameServer
+---
+---
+--- Authorization scope forwarding: a task submitted with an API key to a `TEAM_CREATE` server uses
+--- the scopes on that key to authorize its calls to Roblox cloud services, both calls made through
+--- `HttpService` and calls made by engine APIs that are backed by a Roblox cloud service. Engine API
+--- coverage starts with `SavePlaceAsync` (which needs the `universe:write` and
+--- `universe:publish` scopes) and will expand over time, so the calls an existing API key authorizes can
+--- grow without any change on your side. For example, if your API key also has the
+--- `universe.data-stores:write` scope, scripts run with it will be authorized to make mutating
+--- `DataStoreService` calls once coverage includes `DataStoreService`. Follow the principle of least
+--- privilege: give the API key you use here only the scopes you want forwarded to your scripts. Team Create
+--- tasks submitted with an API key need a user-owned API key. Tasks on `TEAM_TEST` servers don't forward
+--- scopes.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/luau-execution#GameServerTask_CreateTask
+---
+--- POST /game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/tasks
+local function createTask(client: OpenApiRuntime.Client, args: CreateTaskParams): types.GameServerTaskResponse
+	return OpenApiRuntime.send(client, {
+		method = "POST",
+		path = "/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/tasks",
+		pathParams = {
+			universeId = args.universeId,
+			placeId = args.placeId,
+			jobId = args.jobId,
+		},
+		body = if args.body == nil
+			then nil
+			else {
+				kind = "json",
+				contentType = "application/json",
+				value = args.body,
+			},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.GameServerTaskResponse
+end
+
+export type GetTaskParams = {
+	universeId: number,
+	placeId: number,
+	jobId: string,
+	taskId: string,
+	includeScript: boolean?,
+}
+
+--- Get a script task by ID
+---
+--- https://create.roblox.com/docs/cloud/reference/features/luau-execution#GameServerTask_GetTask
+---
+--- GET /game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/tasks/{taskId}
+local function getTask(client: OpenApiRuntime.Client, args: GetTaskParams): types.GameServerTaskResponse
+	return OpenApiRuntime.send(client, {
+		method = "GET",
+		path = "/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/tasks/{taskId}",
+		pathParams = {
+			universeId = args.universeId,
+			placeId = args.placeId,
+			jobId = args.jobId,
+			taskId = args.taskId,
+		},
+		query = {
+			includeScript = args.includeScript,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.GameServerTaskResponse
+end
+
+export type GetTaskLogsParams = {
+	universeId: number,
+	placeId: number,
+	jobId: string,
+	taskId: string,
+}
+
+--- Get logs for a script task
+---
+--- https://create.roblox.com/docs/cloud/reference/features/luau-execution#GameServerTask_GetTaskLogs
+---
+--- GET /game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/tasks/{taskId}/logs
+local function getTaskLogs(client: OpenApiRuntime.Client, args: GetTaskLogsParams): types.GameServerTaskLogsResponse
+	return OpenApiRuntime.send(client, {
+		method = "GET",
+		path = "/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/tasks/{taskId}/logs",
+		pathParams = {
+			universeId = args.universeId,
+			placeId = args.placeId,
+			jobId = args.jobId,
+			taskId = args.taskId,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.GameServerTaskLogsResponse
+end
+
+export type GetGameRuntimeV1UniversesPlacesVersionsGameServersParams = {
+	universeId: number,
+	placeId: number,
+	placeVersion: number,
+	pageToken: string?,
+	maxPageSize: number?,
+}
+
+--- List active GameServers for a place, optionally scoped to a specific place version. Paginated:
+--- pass the previous response's `nextPageToken` back as `pageToken` until it is absent.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/luau-execution#GameServer_ListServers
+---
+--- GET /game-runtime/v1/universes/{universeId}/places/{placeId}/versions/{placeVersion}/game-servers
+local function getGameRuntimeV1UniversesPlacesVersionsGameServers(
+	client: OpenApiRuntime.Client,
+	args: GetGameRuntimeV1UniversesPlacesVersionsGameServersParams
+): types.DmaasListGameServersResponse
+	return OpenApiRuntime.send(client, {
+		method = "GET",
+		path = "/game-runtime/v1/universes/{universeId}/places/{placeId}/versions/{placeVersion}/game-servers",
+		pathParams = {
+			universeId = args.universeId,
+			placeId = args.placeId,
+			placeVersion = args.placeVersion,
+		},
+		query = {
+			pageToken = args.pageToken,
+			maxPageSize = args.maxPageSize,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.DmaasListGameServersResponse
+end
+
+export type PostGameRuntimeV1UniversesPlacesVersionsGameServersParams = {
+	universeId: number,
+	placeId: number,
+	placeVersion: number,
+	body: types.CreateGameServerRequest?,
+}
+
+--- Create a new GameServer (provisions a game server instance).
+---
+---
+--- For `TEAM_CREATE`, no place version can be given and the create response reports
+--- `placeVersion` 0. Later gets and lists report the version server management currently reports
+--- for the server, which has been observed to stay at the version it opened with after Studio saves newer
+--- versions. The `versions/{n}` segment of the returned `path` follows it, so it differs from the
+--- create response's `versions/0`.
+--- Tasks submitted with an API key to a `TEAM_CREATE` server use the scopes on that key to
+--- authorize their calls to Roblox cloud services; see the task create endpoint for how scope forwarding
+--- works.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/luau-execution#GameServer_CreateServer
+---
+--- POST /game-runtime/v1/universes/{universeId}/places/{placeId}/versions/{placeVersion}/game-servers
+local function postGameRuntimeV1UniversesPlacesVersionsGameServers(
+	client: OpenApiRuntime.Client,
+	args: PostGameRuntimeV1UniversesPlacesVersionsGameServersParams
+): types.GameServerResponse
+	return OpenApiRuntime.send(client, {
+		method = "POST",
+		path = "/game-runtime/v1/universes/{universeId}/places/{placeId}/versions/{placeVersion}/game-servers",
+		pathParams = {
+			universeId = args.universeId,
+			placeId = args.placeId,
+			placeVersion = args.placeVersion,
+		},
+		body = if args.body == nil
+			then nil
+			else {
+				kind = "json",
+				contentType = "application/json",
+				value = args.body,
+			},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.GameServerResponse
+end
+
+export type GetGameRuntimeV1UniversesPlacesVersionsGameServers2Params = {
+	universeId: number,
+	placeId: number,
+	placeVersion: number,
+	jobId: string,
+}
+
+--- Get a GameServer by ID.
+---
+---
+--- For a few seconds after create, this can return 404 while the server registers;
+--- retry with backoff for up to a minute.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/luau-execution#GameServer_GetServer
+---
+--- GET /game-runtime/v1/universes/{universeId}/places/{placeId}/versions/{placeVersion}/game-servers/{jobId}
+local function getGameRuntimeV1UniversesPlacesVersionsGameServers2(
+	client: OpenApiRuntime.Client,
+	args: GetGameRuntimeV1UniversesPlacesVersionsGameServers2Params
+): types.GameServerResponse
+	return OpenApiRuntime.send(client, {
+		method = "GET",
+		path = "/game-runtime/v1/universes/{universeId}/places/{placeId}/versions/{placeVersion}/game-servers/{jobId}",
+		pathParams = {
+			universeId = args.universeId,
+			placeId = args.placeId,
+			placeVersion = args.placeVersion,
+			jobId = args.jobId,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.GameServerResponse
+end
+
+export type DeleteGameRuntimeV1UniversesPlacesVersionsGameServersParams = {
+	universeId: number,
+	placeId: number,
+	placeVersion: number,
+	jobId: string,
+}
+
+--- Stop a GameServer.
+---
+---
+--- For a few seconds after create, this can return 404 while the server registers;
+--- retry with backoff for up to a minute.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/luau-execution#GameServer_DeleteServer
+---
+--- DELETE /game-runtime/v1/universes/{universeId}/places/{placeId}/versions/{placeVersion}/game-servers/{jobId}
+local function deleteGameRuntimeV1UniversesPlacesVersionsGameServers(
+	client: OpenApiRuntime.Client,
+	args: DeleteGameRuntimeV1UniversesPlacesVersionsGameServersParams
+): types.DeleteGameServerResponse
+	return OpenApiRuntime.send(client, {
+		method = "DELETE",
+		path = "/game-runtime/v1/universes/{universeId}/places/{placeId}/versions/{placeVersion}/game-servers/{jobId}",
+		pathParams = {
+			universeId = args.universeId,
+			placeId = args.placeId,
+			placeVersion = args.placeVersion,
+			jobId = args.jobId,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.DeleteGameServerResponse
 end
 
 return {
@@ -254,4 +678,16 @@ return {
 	createLuauExecutionSessionTaskUsingUniversesPlaces = createLuauExecutionSessionTaskUsingUniversesPlaces,
 	getLuauExecutionSessionTask = getLuauExecutionSessionTask,
 	listLuauExecutionSessionTaskLogs = listLuauExecutionSessionTaskLogs,
+	getGameRuntimeV1UniversesPlacesGameServers = getGameRuntimeV1UniversesPlacesGameServers,
+	postGameRuntimeV1UniversesPlacesGameServers = postGameRuntimeV1UniversesPlacesGameServers,
+	getGameRuntimeV1UniversesPlacesGameServers2 = getGameRuntimeV1UniversesPlacesGameServers2,
+	deleteGameRuntimeV1UniversesPlacesGameServers = deleteGameRuntimeV1UniversesPlacesGameServers,
+	listTasks = listTasks,
+	createTask = createTask,
+	getTask = getTask,
+	getTaskLogs = getTaskLogs,
+	getGameRuntimeV1UniversesPlacesVersionsGameServers = getGameRuntimeV1UniversesPlacesVersionsGameServers,
+	postGameRuntimeV1UniversesPlacesVersionsGameServers = postGameRuntimeV1UniversesPlacesVersionsGameServers,
+	getGameRuntimeV1UniversesPlacesVersionsGameServers2 = getGameRuntimeV1UniversesPlacesVersionsGameServers2,
+	deleteGameRuntimeV1UniversesPlacesVersionsGameServers = deleteGameRuntimeV1UniversesPlacesVersionsGameServers,
 }

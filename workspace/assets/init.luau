@@ -4,31 +4,63 @@ local OpenApiRuntime = require("@lpm/openapi-runtime@v0.1.0")
 local types = require("@self/types")
 
 export type Client = OpenApiRuntime.Client
+export type AccessStatus = types.AccessStatus
+export type AddOrReplaceSymbolicLinksInPlaceRequest = types.AddOrReplaceSymbolicLinksInPlaceRequest
 export type Asset = types.Asset
 export type AssetAction = types.AssetAction
+export type AssetDependenciesChildFilter = types.AssetDependenciesChildFilter
+export type AssetDetails = types.AssetDetails
 export type AssetGrantRequest = types.AssetGrantRequest
+export type AssetMetadata = types.AssetMetadata
 export type AssetPermissionsErrorCode = types.AssetPermissionsErrorCode
 export type AssetPrivacy = types.AssetPrivacy
 export type AssetQuota = types.AssetQuota
-export type AssetType = types.AssetType
 export type AssetVersion = types.AssetVersion
 export type AssetsUploadApiAsset = types.AssetsUploadApiAsset
+export type AssetsUploadApiAssetType = types.AssetsUploadApiAssetType
 export type AssetsUploadApiCreator = types.AssetsUploadApiCreator
-export type AssetsUploadApiOperation = types.AssetsUploadApiOperation
 export type AssetsUploadApiStatus = types.AssetsUploadApiStatus
 export type Audio = types.Audio
+export type AudioMetadata = types.AudioMetadata
+export type AudioMetadataResult = types.AudioMetadataResult
+export type AudioType = types.AudioType
 export type BatchGrantPermissionsRequest = types.BatchGrantPermissionsRequest
 export type BatchGrantPermissionsResponse = types.BatchGrantPermissionsResponse
+export type CanPublishRequest = types.CanPublishRequest
+export type CanPublishResponse = types.CanPublishResponse
+export type CategoryType = types.CategoryType
+export type ChildAccessReason = types.ChildAccessReason
+export type CreateDeepCopyRequest = types.CreateDeepCopyRequest
+export type CreateDeepCopyResponse = types.CreateDeepCopyResponse
 export type CreationContext = types.CreationContext
+export type CreatorAssetToolingApiAssetType = types.CreatorAssetToolingApiAssetType
+export type CreatorAssetToolingApiCreator = types.CreatorAssetToolingApiCreator
+export type CreatorAssetToolingApiErrorCode = types.CreatorAssetToolingApiErrorCode
+export type CreatorAssetToolingApiOperationError = types.CreatorAssetToolingApiOperationError
 export type CreatorModelV2 = types.CreatorModelV2
 export type CreatorStoreAsset = types.CreatorStoreAsset
 export type CreatorStoreProduct = types.CreatorStoreProduct
+export type CreatorType = types.CreatorType
 export type Decal = types.Decal
 export type Decimal = types.Decimal
+export type DeepCopiedAsset = types.DeepCopiedAsset
 export type ErrorInfo = types.ErrorInfo
+export type ExternalSourceAssetIdentifier = types.ExternalSourceAssetIdentifier
 export type File = types.File
 export type GenerateSpeechAssetRequest = types.GenerateSpeechAssetRequest
 export type GenerateSpeechAssetRequestGeneratedSpeechStyle = types.GenerateSpeechAssetRequestGeneratedSpeechStyle
+export type GetAssetDependenciesPageResponse = types.GetAssetDependenciesPageResponse
+export type GetAssetDependenciesRequest = types.GetAssetDependenciesRequest
+export type GetAssetDependenciesResult = types.GetAssetDependenciesResult
+export type GetAssetPackageMetadataRequest = types.GetAssetPackageMetadataRequest
+export type GetAudioMetadataResponse = types.GetAudioMetadataResponse
+export type GetDeepCopyOperationStatusResponse = types.GetDeepCopyOperationStatusResponse
+export type GetPackageMetadata = types.GetPackageMetadata
+export type GetPackageMetadataResponse = types.GetPackageMetadataResponse
+export type GetPackageVersionNoteRequest = types.GetPackageVersionNoteRequest
+export type GetPackageVersionNoteResponse = types.GetPackageVersionNoteResponse
+export type GetStatusRequest = types.GetStatusRequest
+export type GetVoteResponse = types.GetVoteResponse
 export type GoogleProtobufWellKnownTypesTimestamp = types.GoogleProtobufWellKnownTypesTimestamp
 export type GrantPermissionError = types.GrantPermissionError
 export type LinkType = types.LinkType
@@ -46,14 +78,24 @@ export type MultipartUploadStartRequest = types.MultipartUploadStartRequest
 export type MultipartUploadStartResponse = types.MultipartUploadStartResponse
 export type Music = types.Music
 export type MusicChartType = types.MusicChartType
+export type Operation = types.Operation
+export type OperationStatus = types.OperationStatus
+export type OperationType = types.OperationType
+export type PackageVersionNote = types.PackageVersionNote
+export type PackagesApiCreatorType = types.PackagesApiCreatorType
+export type PackagesApiSortOrder = types.PackagesApiSortOrder
 export type Period = types.Period
 export type Plugin = types.Plugin
+export type PluginResponse = types.PluginResponse
+export type PluginResponseApiListResponse = types.PluginResponseApiListResponse
 export type PreSignedUploadUrl = types.PreSignedUploadUrl
 export type Preview = types.Preview
 export type PreviewAssetsModel = types.PreviewAssetsModel
 export type QueryCorrection = types.QueryCorrection
 export type QueryFacets = types.QueryFacets
 export type QuotaType = types.QuotaType
+export type RestrictedEntity = types.RestrictedEntity
+export type ResultStatus = types.ResultStatus
 export type RobloxApiAvatarModelsAssetIdListModel = types.RobloxApiAvatarModelsAssetIdListModel
 export type RobloxApiDevelopAssetVersion = types.RobloxApiDevelopAssetVersion
 export type RobloxApiDevelopModelsGroupModel = types.RobloxApiDevelopModelsGroupModel
@@ -82,12 +124,16 @@ export type RobloxCatalogApiBundleProductModel = types.RobloxCatalogApiBundlePro
 export type RobloxCatalogApiCatalogItemOrError = types.RobloxCatalogApiCatalogItemOrError
 export type RobloxCatalogApiCatalogSearchDetailedCompleteResponseItem =
 	types.RobloxCatalogApiCatalogSearchDetailedCompleteResponseItem
+export type RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2 =
+	types.RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2
 export type RobloxCatalogApiCatalogSearchDetailedResponseItem = types.RobloxCatalogApiCatalogSearchDetailedResponseItem
 export type RobloxCatalogApiCatalogSearchDetailedResponseItemV2 =
 	types.RobloxCatalogApiCatalogSearchDetailedResponseItemV2
 export type RobloxCatalogApiCatalogSearchPageResponseRobloxCatalogApiCatalogSearchDetailedResponseItemV2 =
 	types.RobloxCatalogApiCatalogSearchPageResponseRobloxCatalogApiCatalogSearchDetailedResponseItemV2
 export type RobloxCatalogApiCategoryModel = types.RobloxCatalogApiCategoryModel
+export type RobloxCatalogApiCheckItemConfigurationAccessResponse =
+	types.RobloxCatalogApiCheckItemConfigurationAccessResponse
 export type RobloxCatalogApiCollectibleItemDetail = types.RobloxCatalogApiCollectibleItemDetail
 export type RobloxCatalogApiCollectibleLicense = types.RobloxCatalogApiCollectibleLicense
 export type RobloxCatalogApiDiscount = types.RobloxCatalogApiDiscount
@@ -98,6 +144,7 @@ export type RobloxCatalogApiMultigetItemDetailsRequestItem = types.RobloxCatalog
 export type RobloxCatalogApiMultigetItemDetailsRequestModel = types.RobloxCatalogApiMultigetItemDetailsRequestModel
 export type RobloxCatalogApiOwnedBundleModel = types.RobloxCatalogApiOwnedBundleModel
 export type RobloxCatalogApiPremiumPricingModel = types.RobloxCatalogApiPremiumPricingModel
+export type RobloxCatalogApiRecommendationsArrayResponse = types.RobloxCatalogApiRecommendationsArrayResponse
 export type RobloxCatalogApiSaleLocation = types.RobloxCatalogApiSaleLocation
 export type RobloxCatalogApiSubcategoryModel = types.RobloxCatalogApiSubcategoryModel
 export type RobloxCatalogApiTaxonomyModel = types.RobloxCatalogApiTaxonomyModel
@@ -161,8 +208,6 @@ export type RobloxItemConfigurationApiModelsMarketplaceItemDiscoverabilityDetail
 	types.RobloxItemConfigurationApiModelsMarketplaceItemDiscoverabilityDetails
 export type RobloxItemConfigurationApiModelsMarketplaceItemLicensingInfo =
 	types.RobloxItemConfigurationApiModelsMarketplaceItemLicensingInfo
-export type RobloxItemConfigurationApiModelsMarketplaceItemRegionalRentalPrice =
-	types.RobloxItemConfigurationApiModelsMarketplaceItemRegionalRentalPrice
 export type RobloxItemConfigurationApiModelsMarketplaceItemSaleLocation =
 	types.RobloxItemConfigurationApiModelsMarketplaceItemSaleLocation
 export type RobloxItemConfigurationApiModelsMarketplaceItemTaxonomyDetails =
@@ -171,6 +216,8 @@ export type RobloxItemConfigurationApiModelsRequestAllowedGroupsForActionRespons
 	types.RobloxItemConfigurationApiModelsRequestAllowedGroupsForActionResponse
 export type RobloxItemConfigurationApiModelsRequestAvatarItemUpdateCreateAvatarItemUpdateContextRequest =
 	types.RobloxItemConfigurationApiModelsRequestAvatarItemUpdateCreateAvatarItemUpdateContextRequest
+export type RobloxItemConfigurationApiModelsRequestBatchGetItemCategoriesRequest =
+	types.RobloxItemConfigurationApiModelsRequestBatchGetItemCategoriesRequest
 export type RobloxItemConfigurationApiModelsRequestBundleCreateBundleContextRequest =
 	types.RobloxItemConfigurationApiModelsRequestBundleCreateBundleContextRequest
 export type RobloxItemConfigurationApiModelsRequestBundleCreateBundleRequest =
@@ -209,6 +256,8 @@ export type RobloxItemConfigurationApiModelsResponseAllowedItemTypesForActionRes
 	types.RobloxItemConfigurationApiModelsResponseAllowedItemTypesForActionResponse
 export type RobloxItemConfigurationApiModelsResponseAvatarItemUpdateCreateAvatarItemUpdateContextResponse =
 	types.RobloxItemConfigurationApiModelsResponseAvatarItemUpdateCreateAvatarItemUpdateContextResponse
+export type RobloxItemConfigurationApiModelsResponseBatchGetItemCategoriesResponse =
+	types.RobloxItemConfigurationApiModelsResponseBatchGetItemCategoriesResponse
 export type RobloxItemConfigurationApiModelsResponseBundleAllowedBundleAssetTypeSettingsMetadata =
 	types.RobloxItemConfigurationApiModelsResponseBundleAllowedBundleAssetTypeSettingsMetadata
 export type RobloxItemConfigurationApiModelsResponseBundleAllowedBundleTypeSettingsMetadata =
@@ -245,11 +294,11 @@ export type RobloxItemConfigurationApiModelsResponseGetItemsByTokenResponse =
 	types.RobloxItemConfigurationApiModelsResponseGetItemsByTokenResponse
 export type RobloxItemConfigurationApiModelsResponseGetPriceFloorResponse =
 	types.RobloxItemConfigurationApiModelsResponseGetPriceFloorResponse
-export type RobloxItemConfigurationApiModelsResponseGetRentalPricingPreviewResponse =
-	types.RobloxItemConfigurationApiModelsResponseGetRentalPricingPreviewResponse
 export type RobloxItemConfigurationApiModelsResponseGroupInfo = types.RobloxItemConfigurationApiModelsResponseGroupInfo
 export type RobloxItemConfigurationApiModelsResponseIsActionAllowedForItemTypeResponse =
 	types.RobloxItemConfigurationApiModelsResponseIsActionAllowedForItemTypeResponse
+export type RobloxItemConfigurationApiModelsResponseItemCategory =
+	types.RobloxItemConfigurationApiModelsResponseItemCategory
 export type RobloxItemConfigurationApiModelsResponsePublishingFeeInfo =
 	types.RobloxItemConfigurationApiModelsResponsePublishingFeeInfo
 export type RobloxItemConfigurationApiModelsResponsePublishingPreferencesPublishingPreferencesResponse =
@@ -260,7 +309,6 @@ export type RobloxItemConfigurationApiPublishingFeePreviewResponse =
 	types.RobloxItemConfigurationApiPublishingFeePreviewResponse
 export type RobloxItemConfigurationApiPublishingFeeResponse = types.RobloxItemConfigurationApiPublishingFeeResponse
 export type RobloxItemConfigurationApiRegionalPrice = types.RobloxItemConfigurationApiRegionalPrice
-export type RobloxItemConfigurationApiRentalOption = types.RobloxItemConfigurationApiRentalOption
 export type RobloxItemConfigurationApiRevenueSplit = types.RobloxItemConfigurationApiRevenueSplit
 export type RobloxItemConfigurationApiRevenueSplitTier = types.RobloxItemConfigurationApiRevenueSplitTier
 export type RobloxItemConfigurationApiScheduledPublishingSettings =
@@ -332,6 +380,9 @@ export type SearchAudioTypeModel = types.SearchAudioTypeModel
 export type SearchCategoryType = types.SearchCategoryType
 export type SearchCreatorStoreAssetsResponse = types.SearchCreatorStoreAssetsResponse
 export type SearchView = types.SearchView
+export type SetAssetVersionMetadataRequest = types.SetAssetVersionMetadataRequest
+export type SetPackageVersionNoteRequest = types.SetPackageVersionNoteRequest
+export type SetPackageVersionNoteResponse = types.SetPackageVersionNoteResponse
 export type SocialLink = types.SocialLink
 export type SocialLinkModel = types.SocialLinkModel
 export type SortCategory = types.SortCategory
@@ -479,12 +530,37 @@ local function getAssetDeliveryApiV1AssetIdVersion(
 	})
 end
 
+export type GetAssetMetadataRetrievalServiceV1AudioMetadataParams = {
+	assetIds: { number }?,
+}
+
+--- Gets audio metadata for the given asset ids.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#get_asset_metadata_retrieval_service_v1_audio_metadata
+---
+--- GET /asset-metadata-retrieval-service/v1/audio/metadata
+local function getAssetMetadataRetrievalServiceV1AudioMetadata(
+	client: OpenApiRuntime.Client,
+	params: GetAssetMetadataRetrievalServiceV1AudioMetadataParams?
+): types.GetAudioMetadataResponse
+	local args: GetAssetMetadataRetrievalServiceV1AudioMetadataParams = params or {}
+	return OpenApiRuntime.send(client, {
+		method = "GET",
+		path = "/asset-metadata-retrieval-service/v1/audio/metadata",
+		query = {
+			assetIds = args.assetIds,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.GetAudioMetadataResponse
+end
+
 export type PatchAssetPermissionsApiV1AssetsPermissionsParams = {
 	body: types.BatchGrantPermissionsRequest?,
 }
 
---- Grant a subject permission to multiple assets.
+--- Grant a subject permission to multiple assets (up to 50 assets per request).
 ---
+--- Provide either `requests` (recommended) or the deprecated `assetIds`, but not both.
 --- Authorization is required to grant permissions to the subject and asset IDs in the request.
 ---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#patch_asset_permissions_api_v1_assets_permissions
@@ -524,6 +600,10 @@ export type CreateAssetParams = {
 
 --- Creates an asset with provided content and metadata.
 ---
+--- Set `creationContext.creator` to the user or group that will own the asset: the caller, or a group the caller can upload for.
+---
+--- To use an image in a texture property such as `Decal.Texture`, set `assetType` to `Image`. A `Decal` upload returns a decal ID, which doesn't load when a script sets it on a texture property.
+---
 --- You can't add `SocialLink` objects when you create an asset. Instead, use [Update Asset](#Assets_UpdateAsset).
 ---
 --- Provide the `Asset`, binary asset file path, and [content type](/cloud/guides/usage-assets.md#supported-asset-types-and-limits) in the form data.
@@ -531,7 +611,7 @@ export type CreateAssetParams = {
 --- https://create.roblox.com/docs/cloud/reference/features/assets#Assets_CreateAsset
 ---
 --- POST /assets/v1/assets
-local function createAsset(client: OpenApiRuntime.Client, params: CreateAssetParams?): types.AssetsUploadApiOperation
+local function createAsset(client: OpenApiRuntime.Client, params: CreateAssetParams?): types.Operation
 	local args: CreateAssetParams = params or {}
 	return OpenApiRuntime.send(client, {
 		method = "POST",
@@ -559,7 +639,7 @@ local function createAsset(client: OpenApiRuntime.Client, params: CreateAssetPar
 				},
 			},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
-	}) :: types.AssetsUploadApiOperation
+	}) :: types.Operation
 end
 
 export type GetAssetParams = {
@@ -616,7 +696,7 @@ export type UpdateAssetParams = {
 --- https://create.roblox.com/docs/cloud/reference/features/assets#Assets_UpdateAsset
 ---
 --- PATCH /assets/v1/assets/{assetId}
-local function updateAsset(client: OpenApiRuntime.Client, args: UpdateAssetParams): types.AssetsUploadApiOperation
+local function updateAsset(client: OpenApiRuntime.Client, args: UpdateAssetParams): types.Operation
 	return OpenApiRuntime.send(client, {
 		method = "PATCH",
 		path = "/assets/v1/assets/{assetId}",
@@ -649,7 +729,7 @@ local function updateAsset(client: OpenApiRuntime.Client, args: UpdateAssetParam
 				},
 			},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
-	}) :: types.AssetsUploadApiOperation
+	}) :: types.Operation
 end
 
 export type ListAssetVersionsParams = {
@@ -659,12 +739,18 @@ export type ListAssetVersionsParams = {
 	maxPageSize: number?,
 	--- A token for pagination. The value is obtained from a previous request and allows for retrieving the next page of asset versions.
 	pageToken: string?,
+	--- This field may be set in order to filter the asset versions returned.
+	---
+	--- Supports the following subset of CEL:
+	--- * Only `published == true` is supported (`published == false` and single `=` are not supported).
 	filter: string?,
 }
 
 --- List Asset Versions of an Asset
 ---
 --- List all versions of a specific asset, with optional pagination.
+---
+--- A place ID is also its asset ID, so this lists a place's saved versions. Versions with `published` set to `true` were published.
 ---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#Assets_ListAssetVersions
 ---
@@ -750,7 +836,7 @@ export type ArchiveAssetParams = {
 	assetId: number,
 }
 
---- Archives the asset. Archived assets disappear from the website and are no longer usable or visible in Roblox experiences, but you can [restore](#Assets_RestoreAsset) them.
+--- Archives the asset. Only `Audio`, `Decal`, `MeshPart`, and `Video` assets can be archived; other asset types (such as `Image`, `Model`, `Animation`, `Plugin`, and `Place`) cannot be archived and return `400`. Archived assets disappear from the website and are no longer usable or visible in Roblox experiences, but you can [restore](#Assets_RestoreAsset) them.
 ---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#Assets_ArchiveAsset
 ---
@@ -858,7 +944,7 @@ export type GetOperationParams = {
 --- https://create.roblox.com/docs/cloud/reference/features/assets#Assets_GetOperation
 ---
 --- GET /assets/v1/operations/{operationId}
-local function getOperation(client: OpenApiRuntime.Client, args: GetOperationParams): types.AssetsUploadApiOperation
+local function getOperation(client: OpenApiRuntime.Client, args: GetOperationParams): types.Operation
 	return OpenApiRuntime.send(client, {
 		method = "GET",
 		path = "/assets/v1/operations/{operationId}",
@@ -866,7 +952,7 @@ local function getOperation(client: OpenApiRuntime.Client, args: GetOperationPar
 			operationId = args.operationId,
 		},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
-	}) :: types.AssetsUploadApiOperation
+	}) :: types.Operation
 end
 
 export type MultipartUploadAbortParams = {
@@ -929,7 +1015,7 @@ export type MultipartUploadCompleteParams = {
 local function multipartUploadComplete(
 	client: OpenApiRuntime.Client,
 	args: MultipartUploadCompleteParams
-): types.AssetsUploadApiOperation
+): types.Operation
 	return OpenApiRuntime.send(client, {
 		method = "POST",
 		path = "/assets/v1/operations/{operationId}:multipartUploadComplete",
@@ -937,7 +1023,46 @@ local function multipartUploadComplete(
 			operationId = args.operationId,
 		},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
-	}) :: types.AssetsUploadApiOperation
+	}) :: types.Operation
+end
+
+export type GetCatalogApiV1FavoritesUsersFavoritesAssetsParams = {
+	userId: number,
+	assetTypeId: number,
+	--- The number of results per request.
+	limit: number?,
+	--- The paging cursor for the previous or next page.
+	cursor: string?,
+	--- The order the results are sorted in.
+	sortOrder: ("Asc" | "Desc")?,
+}
+
+--- Lists the marketplace assets favorited by a given user with the given assetTypeId.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#get_catalog_api_v1_favorites_users__userId__favorites__assetTypeId__assets
+---
+--- GET /catalog-api/v1/favorites/users/{userId}/favorites/{assetTypeId}/assets
+local function getCatalogApiV1FavoritesUsersFavoritesAssets(
+	client: OpenApiRuntime.Client,
+	args: GetCatalogApiV1FavoritesUsersFavoritesAssetsParams
+): types.RobloxWebWebAPIModelsApiPageResponseRobloxCatalogApiCatalogSearchDetailedResponseItem
+	return OpenApiRuntime.send(
+			client,
+			{
+				method = "GET",
+				path = "/catalog-api/v1/favorites/users/{userId}/favorites/{assetTypeId}/assets",
+				pathParams = {
+					userId = args.userId,
+					assetTypeId = args.assetTypeId,
+				},
+				query = {
+					limit = args.limit,
+					cursor = args.cursor,
+					sortOrder = args.sortOrder,
+				},
+				responseKind = OpenApiRuntime.ResponseKind.Json,
+			}
+		) :: types.RobloxWebWebAPIModelsApiPageResponseRobloxCatalogApiCatalogSearchDetailedResponseItem
 end
 
 export type GenerateSpeechAssetParams = {
@@ -949,9 +1074,6 @@ export type GenerateSpeechAssetParams = {
 --- Generate Speech Asset
 ---
 --- Generates an English speech audio asset from the specified text.
----
---- This endpoint requires the `asset:read` and `asset:write` scopes in
---- addition to the `universe:write` scope.
 ---
 --- The response returns an `Operation` object that must be prefixed with
 --- `/assets/v1`. For example, the URL to discover the result of the operation
@@ -1029,6 +1151,93 @@ local function listAssetQuotas(
 	}) :: types.ListAssetQuotasResponse
 end
 
+export type CreateDeepCopyParams = {
+	--- The CreatorAssetToolingApi.Models.Requests.CreateDeepCopyRequest.
+	body: types.CreateDeepCopyRequest?,
+}
+
+--- Creates a deep copy of an asset.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#DeepCopy_CreateDeepCopy
+---
+--- POST /creator-asset-tooling-api/v1/deep-copy
+local function createDeepCopy(
+	client: OpenApiRuntime.Client,
+	params: CreateDeepCopyParams?
+): types.CreateDeepCopyResponse
+	local args: CreateDeepCopyParams = params or {}
+	return OpenApiRuntime.send(client, {
+		method = "POST",
+		path = "/creator-asset-tooling-api/v1/deep-copy",
+		body = if args.body == nil
+			then nil
+			else {
+				kind = "json",
+				contentType = "application/json",
+				value = args.body,
+			},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.CreateDeepCopyResponse
+end
+
+export type GetAssetDependenciesParams = {
+	--- The CreatorAssetToolingApi.Models.Requests.GetAssetDependenciesRequest.
+	body: types.GetAssetDependenciesRequest?,
+}
+
+--- Gets the dependencies for an asset.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#AssetDependencies_GetAssetDependencies
+---
+--- POST /creator-asset-tooling-api/v1/dependencies
+local function getAssetDependencies(
+	client: OpenApiRuntime.Client,
+	params: GetAssetDependenciesParams?
+): types.GetAssetDependenciesPageResponse
+	local args: GetAssetDependenciesParams = params or {}
+	return OpenApiRuntime.send(client, {
+		method = "POST",
+		path = "/creator-asset-tooling-api/v1/dependencies",
+		body = if args.body == nil
+			then nil
+			else {
+				kind = "json",
+				contentType = "application/json",
+				value = args.body,
+			},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.GetAssetDependenciesPageResponse
+end
+
+export type GetStatusParams = {
+	--- The CreatorAssetToolingApi.Models.Requests.GetStatusRequest.
+	body: types.GetStatusRequest?,
+}
+
+--- Gets the status of an asset operation.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#Status_GetStatus
+---
+--- POST /creator-asset-tooling-api/v1/status
+local function getStatus(
+	client: OpenApiRuntime.Client,
+	params: GetStatusParams?
+): types.GetDeepCopyOperationStatusResponse
+	local args: GetStatusParams = params or {}
+	return OpenApiRuntime.send(client, {
+		method = "POST",
+		path = "/creator-asset-tooling-api/v1/status",
+		body = if args.body == nil
+			then nil
+			else {
+				kind = "json",
+				contentType = "application/json",
+				value = args.body,
+			},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.GetDeepCopyOperationStatusResponse
+end
+
 export type GetLegacyLocalizationTablesV1LocalizationTableTablesParams = {
 	--- The asset id associated with the table.
 	assetId: number,
@@ -1086,6 +1295,335 @@ local function postLegacyPublishV1BadgesIcon(
 			},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
 	}) :: types.RobloxPublishApiUploadResponse
+end
+
+export type CanPublishNestedAssetsParams = {
+	--- The request that contains the optional creatorId and assetIds to check
+	body: types.CanPublishRequest?,
+}
+
+--- Check whether the user can publish an asset that contains the assetIds (textures/meshes) as dependencies.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#PackageMetadata_CanPublishNestedAssets
+---
+--- POST /packages-api/v1/canPublish
+local function canPublishNestedAssets(
+	client: OpenApiRuntime.Client,
+	params: CanPublishNestedAssetsParams?
+): types.CanPublishResponse
+	local args: CanPublishNestedAssetsParams = params or {}
+	return OpenApiRuntime.send(client, {
+		method = "POST",
+		path = "/packages-api/v1/canPublish",
+		body = if args.body == nil
+			then nil
+			else {
+				kind = "json",
+				contentType = "application/json",
+				value = args.body,
+			},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.CanPublishResponse
+end
+
+export type PostPackagesApiV1PackagesAssetsVersionsMetadataGetParams = {
+	--- The list of asset id and asset version number to query package metadata.
+	body: { types.GetAssetPackageMetadataRequest }?,
+}
+
+--- Gets the package metadata for a list of versions of assets. Supports a maximum of 25 objects per request.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#PackageMetadata_GetAssetPackageMetadata
+---
+--- POST /packages-api/v1/packages/assets/versions/metadata/get
+local function postPackagesApiV1PackagesAssetsVersionsMetadataGet(
+	client: OpenApiRuntime.Client,
+	params: PostPackagesApiV1PackagesAssetsVersionsMetadataGetParams?
+): types.GetPackageMetadataResponse
+	local args: PostPackagesApiV1PackagesAssetsVersionsMetadataGetParams = params or {}
+	return OpenApiRuntime.send(client, {
+		method = "POST",
+		path = "/packages-api/v1/packages/assets/versions/metadata/get",
+		body = if args.body == nil
+			then nil
+			else {
+				kind = "json",
+				contentType = "application/json",
+				value = args.body,
+			},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.GetPackageMetadataResponse
+end
+
+export type PostPackagesApiV1PackagesAssetsVersionsNotesGetParams = {
+	--- The list of asset id and asset version number to query package metadata.
+	body: { types.GetPackageVersionNoteRequest }?,
+}
+
+--- Gets the package version notes for a list of versions of assets. Supports a maximum of 25 objects per request.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#PackageVersionNote_GetAssetPackageMetadata
+---
+--- POST /packages-api/v1/packages/assets/versions/notes/get
+local function postPackagesApiV1PackagesAssetsVersionsNotesGet(
+	client: OpenApiRuntime.Client,
+	params: PostPackagesApiV1PackagesAssetsVersionsNotesGetParams?
+): types.GetPackageVersionNoteResponse
+	local args: PostPackagesApiV1PackagesAssetsVersionsNotesGetParams = params or {}
+	return OpenApiRuntime.send(client, {
+		method = "POST",
+		path = "/packages-api/v1/packages/assets/versions/notes/get",
+		body = if args.body == nil
+			then nil
+			else {
+				kind = "json",
+				contentType = "application/json",
+				value = args.body,
+			},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.GetPackageVersionNoteResponse
+end
+
+export type GetAssetVersionNotesParams = {
+	--- The asset id to query package metadata for.
+	assetId: number,
+	--- Optional comma-separated list of version numbers. If not provided, will attempt to retrieve all available version notes.
+	versionNumbers: string?,
+}
+
+--- Gets the package version notes for an asset. Can retrieve notes for all versions or specific versions.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#PackageVersionNote_GetAssetVersionNotes
+---
+--- GET /packages-api/v1/packages/assets/{assetId}/versions/notes
+local function getAssetVersionNotes(
+	client: OpenApiRuntime.Client,
+	args: GetAssetVersionNotesParams
+): types.GetPackageVersionNoteResponse
+	return OpenApiRuntime.send(client, {
+		method = "GET",
+		path = "/packages-api/v1/packages/assets/{assetId}/versions/notes",
+		pathParams = {
+			assetId = args.assetId,
+		},
+		query = {
+			versionNumbers = args.versionNumbers,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.GetPackageVersionNoteResponse
+end
+
+export type SetAssetPackageMetadataParams = {
+	--- The asset the version belongs to.
+	assetId: number,
+	--- the version id the package metadata should be written to.
+	assetVersionNumber: number,
+	--- The request.
+	body: types.SetAssetVersionMetadataRequest?,
+}
+
+--- Sets the package metadata for an asset version. This turns an assetversion into a package version.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#PackageMetadata_SetAssetPackageMetadata
+---
+--- POST /packages-api/v1/packages/assets/{assetId}/versions/{assetVersionNumber}
+local function setAssetPackageMetadata(client: OpenApiRuntime.Client, args: SetAssetPackageMetadataParams)
+	OpenApiRuntime.send(client, {
+		method = "POST",
+		path = "/packages-api/v1/packages/assets/{assetId}/versions/{assetVersionNumber}",
+		pathParams = {
+			assetId = args.assetId,
+			assetVersionNumber = args.assetVersionNumber,
+		},
+		body = if args.body == nil
+			then nil
+			else {
+				kind = "json",
+				contentType = "application/json",
+				value = args.body,
+			},
+		responseKind = OpenApiRuntime.ResponseKind.None,
+	})
+end
+
+export type SetPackageVersionNoteParams = {
+	--- The asset the version belongs to.
+	assetId: number,
+	--- the version id the package version note should be written to.
+	assetVersionNumber: number,
+	--- The request.
+	body: types.SetPackageVersionNoteRequest?,
+}
+
+--- Sets the package version note for an asset version. This turns an assetversion into a package version.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#PackageVersionNote_SetPackageVersionNote
+---
+--- POST /packages-api/v1/packages/version-note/{assetId}/versions/{assetVersionNumber}
+local function setPackageVersionNote(
+	client: OpenApiRuntime.Client,
+	args: SetPackageVersionNoteParams
+): types.SetPackageVersionNoteResponse
+	return OpenApiRuntime.send(client, {
+		method = "POST",
+		path = "/packages-api/v1/packages/version-note/{assetId}/versions/{assetVersionNumber}",
+		pathParams = {
+			assetId = args.assetId,
+			assetVersionNumber = args.assetVersionNumber,
+		},
+		body = if args.body == nil
+			then nil
+			else {
+				kind = "json",
+				contentType = "application/json",
+				value = args.body,
+			},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.SetPackageVersionNoteResponse
+end
+
+export type ReplaceSymbolicLinksInPlaceParams = {
+	--- Id of a place to replace packages.
+	placeId: number,
+	--- PackagesApi.Models.AddOrReplaceSymbolicLinksInPlaceRequest.
+	body: types.AddOrReplaceSymbolicLinksInPlaceRequest?,
+}
+
+--- Removes all existing symbolic links in a place and adds provided asset Ids of packages as new symbolic links in the place.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/places#SymbolicLinks_ReplaceSymbolicLinksInPlace
+---
+--- PUT /packages-api/v1/places/{placeId}/packages
+local function replaceSymbolicLinksInPlace(client: OpenApiRuntime.Client, args: ReplaceSymbolicLinksInPlaceParams)
+	OpenApiRuntime.send(client, {
+		method = "PUT",
+		path = "/packages-api/v1/places/{placeId}/packages",
+		pathParams = {
+			placeId = args.placeId,
+		},
+		body = if args.body == nil
+			then nil
+			else {
+				kind = "json",
+				contentType = "application/json",
+				value = args.body,
+			},
+		responseKind = OpenApiRuntime.ResponseKind.None,
+	})
+end
+
+export type AddSymbolicLinksInPlaceParams = {
+	--- Id of a place to replace packages.
+	placeId: number,
+	--- PackagesApi.Models.AddOrReplaceSymbolicLinksInPlaceRequest.
+	body: types.AddOrReplaceSymbolicLinksInPlaceRequest?,
+}
+
+--- Adds symbolic links to a place with provided asset Ids of packages. If provided asset Ids already exist in the place, it will be unchanged.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/places#SymbolicLinks_AddSymbolicLinksInPlace
+---
+--- POST /packages-api/v1/places/{placeId}/packages
+local function addSymbolicLinksInPlace(client: OpenApiRuntime.Client, args: AddSymbolicLinksInPlaceParams)
+	OpenApiRuntime.send(client, {
+		method = "POST",
+		path = "/packages-api/v1/places/{placeId}/packages",
+		pathParams = {
+			placeId = args.placeId,
+		},
+		body = if args.body == nil
+			then nil
+			else {
+				kind = "json",
+				contentType = "application/json",
+				value = args.body,
+			},
+		responseKind = OpenApiRuntime.ResponseKind.None,
+	})
+end
+
+export type GetPackagesInUniverseParams = {
+	--- The id of the universe.
+	universeId: number,
+	sortOrder: types.PackagesApiSortOrder?,
+	limit: number?,
+	cursor: string?,
+}
+
+--- Gets all existing packages, which the current user can access (with UseView permission) in a universe.
+---
+--- This endpoint guarantees that no redundant asset ids in one result, but same asset id can be included in the next page.
+---             It's because the backend keeps symbolic links of multiple places from a universe, so same asset ids can exist in a universe.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/universes#SymbolicLinks_GetPackagesInUniverse
+---
+--- GET /packages-api/v1/universes/{universeId}/packages
+local function getPackagesInUniverse(client: OpenApiRuntime.Client, args: GetPackagesInUniverseParams)
+	OpenApiRuntime.send(client, {
+		method = "GET",
+		path = "/packages-api/v1/universes/{universeId}/packages",
+		pathParams = {
+			universeId = args.universeId,
+		},
+		query = {
+			sortOrder = args.sortOrder,
+			limit = args.limit,
+			cursor = args.cursor,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.None,
+	})
+end
+
+export type GetPluginsParams = {
+	--- The plugin ids.
+	pluginIds: { number }?,
+}
+
+--- Gets plugin details by ids.
+---
+--- Returns metadata for the requested third-party plugins.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#Plugins_GetPlugins
+---
+--- GET /studio-plugin-api/v1/plugins
+local function getPlugins(client: OpenApiRuntime.Client, params: GetPluginsParams?): types.PluginResponseApiListResponse
+	local args: GetPluginsParams = params or {}
+	return OpenApiRuntime.send(client, {
+		method = "GET",
+		path = "/studio-plugin-api/v1/plugins",
+		query = {
+			pluginIds = args.pluginIds,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.PluginResponseApiListResponse
+end
+
+export type GetVoteParams = {
+	--- The ID of the asset on which the vote is cast upon
+	assetId: number,
+	--- The type of the asset eg: Model, Plugin"
+	assetType: types.CategoryType,
+}
+
+--- Used to check if the vote exists
+---
+--- Returns the vote of the authenticated user, never another user's: the signed-in user for cookie sessions,
+--- the owner of a user-owned API key, or the user who authorized the app for OAuth 2.0.
+--- Group-owned API keys can't be granted the feedback.vote:read scope, so they can't call this endpoint.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#Toolbox_GetVote
+---
+--- GET /toolbox-service/v1/voting/vote
+local function getVote(client: OpenApiRuntime.Client, args: GetVoteParams): types.GetVoteResponse
+	return OpenApiRuntime.send(client, {
+		method = "GET",
+		path = "/toolbox-service/v1/voting/vote",
+		query = {
+			assetId = args.assetId,
+			assetType = args.assetType,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.GetVoteResponse
 end
 
 export type GetAssetDetailsParams = {
@@ -1296,6 +1834,8 @@ export type GetV1AssetParams = {
 	accessContext: string?,
 }
 
+--- Retrieves an asset by ID, alias, or hash and redirects to its download location.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_get_v1_asset
 ---
 --- GET /v1/asset
@@ -1436,7 +1976,7 @@ local function getV1AssetToSubcategory(client: OpenApiRuntime.Client): {
 end
 
 export type GetV1AssetTypesAgentsParams = {
-	--- ['Image' = 1, 'TShirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'HTML' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YouTubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TShirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96]
+	--- ['Image' = 1, 'TShirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'HTML' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YouTubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TShirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96, 'AvatarSpawnEffect' = 97, 'Voice' = 98]
 	assetType: number,
 	--- The asset type target of the specified action.
 	ActionType: number,
@@ -1684,6 +2224,8 @@ export type PostV1AssetsBatchParams = {
 	body: { types.RobloxWebAssetsBatchAssetRequestItem },
 }
 
+--- Retrieves a single download location for each asset in a batch.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_post_v1_assets_batch
 ---
 --- POST /v1/assets/batch
@@ -2131,6 +2673,33 @@ local function getV1BundlesRecommendations(
 		) :: types.RobloxWebWebAPIModelsApiArrayResponseRobloxCatalogApiBundleDetailsModel
 end
 
+export type GetV1CatalogCheckItemConfigurationAccessParams = {
+	--- long, id of the asset or bundle.
+	itemId: number,
+	--- String, asset or bundle only.
+	itemType: string,
+}
+
+--- Returns whether the user has access to configure the item.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#catalog_get_v1_catalog_check_item_configuration_access
+---
+--- GET /v1/catalog/check-item-configuration-access
+local function getV1CatalogCheckItemConfigurationAccess(
+	client: OpenApiRuntime.Client,
+	args: GetV1CatalogCheckItemConfigurationAccessParams
+): types.RobloxCatalogApiCheckItemConfigurationAccessResponse
+	return OpenApiRuntime.send(client, {
+		method = "GET",
+		path = "/v1/catalog/check-item-configuration-access",
+		query = {
+			itemId = args.itemId,
+			itemType = args.itemType,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.RobloxCatalogApiCheckItemConfigurationAccessResponse
+end
+
 export type PostV1CatalogItemsDetailsParams = {
 	--- Roblox.Catalog.Api.MultigetItemDetailsRequestModel.
 	body: types.RobloxCatalogApiMultigetItemDetailsRequestModel,
@@ -2194,6 +2763,35 @@ local function postV1CatalogItemsDetailsComplete(
 		},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
 	}) :: types.RobloxCatalogApiBatchItemDetailsCompleteResponse
+end
+
+export type GetV1CatalogItemsDetailsParams = {
+	--- long, id of the asset or bundle.
+	itemId: number,
+	--- String, asset or bundle only.
+	itemType: string,
+}
+
+--- Returns catalog item details, complete with user ownership and economy information.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#catalog_get_v1_catalog_items__itemId__details
+---
+--- GET /v1/catalog/items/{itemId}/details
+local function getV1CatalogItemsDetails(
+	client: OpenApiRuntime.Client,
+	args: GetV1CatalogItemsDetailsParams
+): types.RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2
+	return OpenApiRuntime.send(client, {
+		method = "GET",
+		path = "/v1/catalog/items/{itemId}/details",
+		pathParams = {
+			itemId = args.itemId,
+		},
+		query = {
+			itemType = args.itemType,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.RobloxCatalogApiCatalogSearchDetailedCompleteResponseItemV2
 end
 
 --- Lists Category Names and their Ids.
@@ -2538,48 +3136,6 @@ local function getV1CollectiblesRegionalPricingRepresentativeCountries(
 	}) :: types.RobloxItemConfigurationApiGetRepresentativeCountriesResponse
 end
 
-export type GetV1CollectiblesRentalPricingPreviewParams = {
-	--- The type of the target item.
-	TargetType: number,
-	--- The id of the target item.
-	TargetId: number,
-	--- The publishing type of the target item.
-	PublishingType: number,
-	--- The minimum price of the item in Robux.
-	MinimumPrice: number,
-	--- The price offset of the item in Robux above the price floor.
-	PriceOffset: number,
-	--- Whether to include regional pricing in the preview response.
-	IncludeRegionalPricing: boolean,
-}
-
---- Gets the rental pricing preview for a collectible item. Can include regional pricing if enabled.
----
---- https://create.roblox.com/docs/cloud/reference/features/assets#itemconfiguration_get_v1_collectibles_rental_pricing_preview
----
---- GET /v1/collectibles/rental-pricing/preview
-local function getV1CollectiblesRentalPricingPreview(
-	client: OpenApiRuntime.Client,
-	args: GetV1CollectiblesRentalPricingPreviewParams
-): types.RobloxItemConfigurationApiModelsResponseGetRentalPricingPreviewResponse
-	return OpenApiRuntime.send(
-			client,
-			{
-				method = "GET",
-				path = "/v1/collectibles/rental-pricing/preview",
-				query = {
-					TargetType = args.TargetType,
-					TargetId = args.TargetId,
-					PublishingType = args.PublishingType,
-					MinimumPrice = args.MinimumPrice,
-					PriceOffset = args.PriceOffset,
-					IncludeRegionalPricing = args.IncludeRegionalPricing,
-				},
-				responseKind = OpenApiRuntime.ResponseKind.Json,
-			}
-		) :: types.RobloxItemConfigurationApiModelsResponseGetRentalPricingPreviewResponse
-end
-
 export type GetRevenueSplitForCollectiblesParams = {
 	--- Target Type.
 	TargetType: number,
@@ -2877,6 +3433,26 @@ local function postV1DelistItem(
 		},
 		responseKind = OpenApiRuntime.ResponseKind.Json,
 	}) :: types.RobloxWebWebAPIApiEmptyResponseModel
+end
+
+export type GetV1DownloadsCheckCapacityParams = {
+	workload: string,
+}
+
+--- Return whether this edge can serve the requested workload.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_get_v1_downloads__workload__check_capacity
+---
+--- GET /v1/downloads/{workload}/check-capacity
+local function getV1DownloadsCheckCapacity(client: OpenApiRuntime.Client, args: GetV1DownloadsCheckCapacityParams)
+	OpenApiRuntime.send(client, {
+		method = "GET",
+		path = "/v1/downloads/{workload}/check-capacity",
+		pathParams = {
+			workload = args.workload,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.None,
+	})
 end
 
 export type GetV1FavoritesAssetsCountParams = {
@@ -3525,6 +4101,36 @@ local function getV1ItemsCategories(
 	}) :: types.RobloxItemConfigurationApiModelsResponseGetCategoriesResponse
 end
 
+export type PostV1ItemsCategoriesBatchParams = {
+	--- The items to get categories for.
+	body: types.RobloxItemConfigurationApiModelsRequestBatchGetItemCategoriesRequest,
+}
+
+--- Gets the category of each item, resolved against the same category hierarchy as GET v1/items/categories.
+--- Targets that are not assets or bundles are ignored.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#itemconfiguration_post_v1_items_categories_batch
+---
+--- POST /v1/items/categories/batch
+local function postV1ItemsCategoriesBatch(
+	client: OpenApiRuntime.Client,
+	args: PostV1ItemsCategoriesBatchParams
+): types.RobloxItemConfigurationApiModelsResponseBatchGetItemCategoriesResponse
+	return OpenApiRuntime.send(
+			client,
+			{
+				method = "POST",
+				path = "/v1/items/categories/batch",
+				body = {
+					kind = "json",
+					contentType = "application/json",
+					value = args.body,
+				},
+				responseKind = OpenApiRuntime.ResponseKind.Json,
+			}
+		) :: types.RobloxItemConfigurationApiModelsResponseBatchGetItemCategoriesResponse
+end
+
 export type GetThePriceFloorParams = {
 	--- ['Invalid' = 0, 'Limited' = 1, 'NonLimited' = 2]
 	collectibleItemType: number,
@@ -4078,15 +4684,20 @@ local function getV1UsersBundles(
 end
 
 export type GetV1UsersBundles2Params = {
+	--- The ID of the user whose bundles to list.
 	userId: number,
 	--- ['BodyParts' = 1, 'AvatarAnimations' = 2, 'Shoes' = 3, 'DynamicHead' = 4]
 	bundleType: number,
+	--- The cursor for the page to fetch, from the previous response. Leave empty for the first page.
 	cursor: string,
+	--- The maximum number of bundles to return.
 	limit: number?,
 	--- ['Asc' = 1, 'Desc' = 2]
 	sortOrder: number?,
 }
 
+--- Lists the bundles of a given bundle type owned by a given user.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#catalog_get_v1_users__userId__bundles__bundleType_
 ---
 --- GET /v1/users/{userId}/bundles/{bundleType}
@@ -4120,6 +4731,10 @@ export type GetV1UsersCurrentlyWearingParams = {
 }
 
 --- Gets a list of asset ids that the user is currently wearing.
+---
+--- Please use GET v4/avatar/users/{userId}
+---
+--- Deprecated.
 ---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#avatar_get_v1_users__userId__currently_wearing
 ---
@@ -4193,6 +4808,8 @@ export type GetV2AliasParams = {
 	accessContext: string?,
 }
 
+--- Retrieves the download locations for an asset by its alias (universe ID and asset name).
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_get_v2_alias__universeId___assetName_
 ---
 --- GET /v2/alias/{universeId}/{assetName}
@@ -4253,6 +4870,8 @@ export type GetV2AssetParams = {
 	accessContext: string?,
 }
 
+--- Retrieves the download locations for an asset by ID, alias, or hash.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_get_v2_asset
 ---
 --- GET /v2/asset
@@ -4294,6 +4913,7 @@ local function getV2Asset(client: OpenApiRuntime.Client, args: GetV2AssetParams)
 end
 
 export type GetV2AssetIdParams = {
+	--- The ID of the asset to retrieve.
 	assetId: number,
 	["Accept-Encoding"]: string,
 	["Roblox-Place-Id"]: number,
@@ -4312,6 +4932,8 @@ export type GetV2AssetIdParams = {
 	accessContext: string?,
 }
 
+--- Retrieves the download locations for an asset by its ID.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_get_v2_assetId__assetId_
 ---
 --- GET /v2/assetId/{assetId}
@@ -4346,7 +4968,9 @@ local function getV2AssetId(client: OpenApiRuntime.Client, args: GetV2AssetIdPar
 end
 
 export type GetV2AssetIdVersionParams = {
+	--- The ID of the asset to retrieve.
 	assetId: number,
+	--- The version of the asset to retrieve.
 	versionNumber: number,
 	["Accept-Encoding"]: string,
 	["Roblox-Place-Id"]: number,
@@ -4365,6 +4989,8 @@ export type GetV2AssetIdVersionParams = {
 	accessContext: string?,
 }
 
+--- Retrieves the download locations for an asset by its ID and version number.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_get_v2_assetId__assetId__version__versionNumber_
 ---
 --- GET /v2/assetId/{assetId}/version/{versionNumber}
@@ -4405,6 +5031,8 @@ export type PostV2AssetsBatchParams = {
 	body: { types.RobloxWebAssetsBatchAssetRequestItem },
 }
 
+--- Retrieves every available download location for each asset in a batch.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_post_v2_assets_batch
 ---
 --- POST /v2/assets/batch
@@ -4664,6 +5292,50 @@ local function getV2MarAssetHashMarCheckSum(client: OpenApiRuntime.Client, args:
 	})
 end
 
+export type GetV2RecommendationsParams = {
+	--- one of assets, bundles, user-inventory.
+	subject: string,
+	--- assetTypeId for assets and user-inventory recommendations.
+	assetTypeId: number?,
+	--- bundleTypeId for bundles and user-inventory recommendations.
+	bundleTypeId: number?,
+	--- number items to return.
+	numItems: number?,
+	--- AssetId for subject = assets.
+	assetId: number?,
+	--- BundleId for subject = bundles.
+	bundleId: number?,
+	--- Return asset details instead of just IDs.
+	details: boolean?,
+}
+
+--- Generic recommendations endpoint for various catalog subjects - assets, bundles, user-inventory etc.
+---
+--- https://create.roblox.com/docs/cloud/reference/features/assets#catalog_get_v2_recommendations__subject_
+---
+--- GET /v2/recommendations/{subject}
+local function getV2Recommendations(
+	client: OpenApiRuntime.Client,
+	args: GetV2RecommendationsParams
+): types.RobloxCatalogApiRecommendationsArrayResponse
+	return OpenApiRuntime.send(client, {
+		method = "GET",
+		path = "/v2/recommendations/{subject}",
+		pathParams = {
+			subject = args.subject,
+		},
+		query = {
+			assetTypeId = args.assetTypeId,
+			bundleTypeId = args.bundleTypeId,
+			numItems = args.numItems,
+			assetId = args.assetId,
+			bundleId = args.bundleId,
+			details = args.details,
+		},
+		responseKind = OpenApiRuntime.ResponseKind.Json,
+	}) :: types.RobloxCatalogApiRecommendationsArrayResponse
+end
+
 export type SearchForCatalogItemsParams = {
 	--- Stackable boolean filters, e.g. if { Emissive, AdvancedMaterials }, returned items isEmissive AND isAdvancedMaterials.
 	--- Unsupported enums throw 400s, duplicates get quietly filtered out.
@@ -4797,6 +5469,8 @@ export type PostV3AssetsBatchParams = {
 	body: types.Roblox2AssetdeliveryV3V3BatchRequest,
 }
 
+--- Retrieves a download location, asset ID, and version number for each asset in a batch.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_post_v3_assets_batch
 ---
 --- POST /v3/assets/batch
@@ -4821,6 +5495,8 @@ export type PostV3AssetsPrewarmParams = {
 	body: types.Roblox2AssetdeliveryV3V3PrewarmRequest,
 }
 
+--- Streams the download locations for a place's preload asset bundle as server-sent events.
+---
 --- https://create.roblox.com/docs/cloud/reference/features/assets#assetdelivery_post_v3_assets_prewarm
 ---
 --- POST /v3/assets/prewarm
@@ -4840,6 +5516,7 @@ end
 return {
 	getAssetDeliveryApiV1AssetId = getAssetDeliveryApiV1AssetId,
 	getAssetDeliveryApiV1AssetIdVersion = getAssetDeliveryApiV1AssetIdVersion,
+	getAssetMetadataRetrievalServiceV1AudioMetadata = getAssetMetadataRetrievalServiceV1AudioMetadata,
 	patchAssetPermissionsApiV1AssetsPermissions = patchAssetPermissionsApiV1AssetsPermissions,
 	createAsset = createAsset,
 	getAsset = getAsset,
@@ -4855,10 +5532,25 @@ return {
 	multipartUploadAbort = multipartUploadAbort,
 	multipartUploadChunkComplete = multipartUploadChunkComplete,
 	multipartUploadComplete = multipartUploadComplete,
+	getCatalogApiV1FavoritesUsersFavoritesAssets = getCatalogApiV1FavoritesUsersFavoritesAssets,
 	generateSpeechAsset = generateSpeechAsset,
 	listAssetQuotas = listAssetQuotas,
+	createDeepCopy = createDeepCopy,
+	getAssetDependencies = getAssetDependencies,
+	getStatus = getStatus,
 	getLegacyLocalizationTablesV1LocalizationTableTables = getLegacyLocalizationTablesV1LocalizationTableTables,
 	postLegacyPublishV1BadgesIcon = postLegacyPublishV1BadgesIcon,
+	canPublishNestedAssets = canPublishNestedAssets,
+	postPackagesApiV1PackagesAssetsVersionsMetadataGet = postPackagesApiV1PackagesAssetsVersionsMetadataGet,
+	postPackagesApiV1PackagesAssetsVersionsNotesGet = postPackagesApiV1PackagesAssetsVersionsNotesGet,
+	getAssetVersionNotes = getAssetVersionNotes,
+	setAssetPackageMetadata = setAssetPackageMetadata,
+	setPackageVersionNote = setPackageVersionNote,
+	replaceSymbolicLinksInPlace = replaceSymbolicLinksInPlace,
+	addSymbolicLinksInPlace = addSymbolicLinksInPlace,
+	getPackagesInUniverse = getPackagesInUniverse,
+	getPlugins = getPlugins,
+	getVote = getVote,
 	getAssetDetails = getAssetDetails,
 	searchCreatorStoreAssetsDeprecated = searchCreatorStoreAssetsDeprecated,
 	getV1Alias = getV1Alias,
@@ -4888,8 +5580,10 @@ return {
 	getV1BundlesStatus = getV1BundlesStatus,
 	returnsDetailsAboutTheGivenBundleId = returnsDetailsAboutTheGivenBundleId,
 	getV1BundlesRecommendations = getV1BundlesRecommendations,
+	getV1CatalogCheckItemConfigurationAccess = getV1CatalogCheckItemConfigurationAccess,
 	postV1CatalogItemsDetails = postV1CatalogItemsDetails,
 	postV1CatalogItemsDetailsComplete = postV1CatalogItemsDetailsComplete,
+	getV1CatalogItemsDetails = getV1CatalogItemsDetails,
 	listsCategoryNamesAndTheirIds = listsCategoryNamesAndTheirIds,
 	postV1Collectibles = postV1Collectibles,
 	updatesSomeItemsInBulk = updatesSomeItemsInBulk,
@@ -4903,7 +5597,6 @@ return {
 	getV1CollectiblesPublishingFeesPreview = getV1CollectiblesPublishingFeesPreview,
 	getThePreviewForRegionalPrices = getThePreviewForRegionalPrices,
 	getV1CollectiblesRegionalPricingRepresentativeCountries = getV1CollectiblesRegionalPricingRepresentativeCountries,
-	getV1CollectiblesRentalPricingPreview = getV1CollectiblesRentalPricingPreview,
 	getRevenueSplitForCollectibles = getRevenueSplitForCollectibles,
 	patchV1CollectiblesUpdateItemDisplayInformation = patchV1CollectiblesUpdateItemDisplayInformation,
 	patchV1Collectibles = patchV1Collectibles,
@@ -4914,6 +5607,7 @@ return {
 	postV1CreationsGetAssetDetails = postV1CreationsGetAssetDetails,
 	getV1CreationsGetAssets = getV1CreationsGetAssets,
 	postV1DelistItem = postV1DelistItem,
+	getV1DownloadsCheckCapacity = getV1DownloadsCheckCapacity,
 	getV1FavoritesAssetsCount = getV1FavoritesAssetsCount,
 	getV1FavoritesBundlesCount = getV1FavoritesBundlesCount,
 	getV1FavoritesUsersAssetsFavorite = getV1FavoritesUsersAssetsFavorite,
@@ -4937,6 +5631,7 @@ return {
 	getV1ItemsByCreator = getV1ItemsByCreator,
 	getV1ItemsByToken = getV1ItemsByToken,
 	getV1ItemsCategories = getV1ItemsCategories,
+	postV1ItemsCategoriesBatch = postV1ItemsCategoriesBatch,
 	getThePriceFloor = getThePriceFloor,
 	getV1ItemsUploadFee = getV1ItemsUploadFee,
 	getV1LocalizationTableTables = getV1LocalizationTableTables,
@@ -4970,6 +5665,7 @@ return {
 	getV2CollectibleItemsOwners = getV2CollectibleItemsOwners,
 	deleteV2InventoryAsset = deleteV2InventoryAsset,
 	getV2MarAssetHashMarCheckSum = getV2MarAssetHashMarCheckSum,
+	getV2Recommendations = getV2Recommendations,
 	searchForCatalogItems = searchForCatalogItems,
 	getV2UsersInventory = getV2UsersInventory,
 	postV3AssetsBatch = postV3AssetsBatch,

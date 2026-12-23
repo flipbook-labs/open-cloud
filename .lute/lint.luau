@@ -1,4 +1,4 @@
-local CodeQuality = require("@lpm/code-quality@v0.8.0")
+local CodeQuality = require("@lpm/code-quality@v0.11.0")
 local process = require("@std/process")
 
 local run = require("./lib/run")
